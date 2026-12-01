@@ -575,7 +575,7 @@ function step(){
 
 function showDay(n){
   scnFlush(); SCN=null; busy=true; day=n.n; if(n.n>=4)achGet("d4",2600); hearts(); $("win").classList.remove("show"); $("choices").classList.remove("show");
-  var el=$("dayCard"); $("dcS").textContent=CUR?CUR.name+"との":""; $("dcN").textContent=n.n+"日目"; $("dcT").textContent=n.title||"";
+  var el=$("dayCard"); $("dcS").textContent=CUR?CUR.name+"との":""; $("dcN").textContent="第"+n.n+"章"; $("dcT").textContent=n.title||"";
   el.classList.add("show"); void el.offsetWidth; el.classList.add("on"); beep(880,.08);
   try{LASTCH=JSON.stringify(makeSave());lsSet(SKEY+"A",LASTCH);refreshCont()}catch(e){}
   var done=false,quick=skipOn;
@@ -662,7 +662,7 @@ var END={t:"end"};
 function script(){
   return [
     /* ---- 第一幕: 出会い ---- */
-    N("雨がふり続く、いろどり町。\n三日目の朝だというのに、空は一向に晴れる気配を見せない。",{bg:"rain",sprite:false}),
+    N("雨がふり続く、いろどり町。\nもう三日も、空は一向に晴れる気配を見せない。",{bg:"rain",sprite:false}),
     N("傘もなくて、{p}は頭のてっぺんから靴の中までびしょ濡れだった。"),
     Me("(……さすがにそろそろ、止んでくれないかな)"),
     N("そのとき、雲の裂け目から光が差しこみ、空に大きな虹がかかった。",{bg:"clear"}),
@@ -876,7 +876,7 @@ function routeRed(){
       O("あいこを粘り続ける",2,[N("あいこが二十回続いた。"),s("どうして決着がつかないのよ！",{fx:"shake"}),s("……でも、あんたと同じ手ばっかり出るなんて、なんか、息が合ってる気がしてきたわ。",{fx:"happy"})])
     ),
 
-    N("夕方、おこボンの家に招かれた。部屋はチリひとつなく、本棚は背の順にきれいに並んでいる。",{bg:"room"}),
+    N("翌日の夕方、おこボンの家に招かれた。部屋はチリひとつなく、本棚は背の順にきれいに並んでいる。",{bg:"room"}),
     s("な、なによ、その顔。……きれい好きで悪い？",{fx:"shake"}),
     s("勝負は朝のうちに、掃除は夕方のうちに。それがアタシの流儀よ。",{fx:null}),
     C(
@@ -942,7 +942,7 @@ function routeYellow(){
       O("本を読ませて集中させる",0,[s("集中……。",{fx:"droop"}),N("にこボンは一ページ目で三回、ため息をついた。"),s("わたし、本よりも、人の顔を読むほうが好きみたい。")])
     ),
 
-    N("夕方の広場。にこボンがステージの真ん中で、くるりと回った。",{bg:"sunset"}),
+    N("翌日の夕方、広場。にこボンがステージの真ん中で、くるりと回った。",{bg:"sunset"}),
     s("わたしね、歌とダンスが大好きなの！ 見てて、{p}ちゃん！",{fx:"jump"}),
     N("ぱっぱかぱーん！ にこボンは歌いながら三回転して、四回目で転んだ。"),
     s("いたた……。でも、盛り上がったよね！",{fx:"happy"}),
@@ -1094,7 +1094,7 @@ function routeGreen(){
       O("トマトより、おにぎりの木はある？",0,[s("おにぎりの木……〜！？ それは、いいね〜、考えてなかった〜！",{fx:"jump"}),s("今度、植えてみようかな〜。……うーん、でも育つかなぁ〜。もぐ。")])
     ),
 
-    N("午後。もぐボンの小屋で、料理の時間になった。",{bg:"room"}),
+    N("翌日の午後。もぐボンの小屋で、料理の時間になった。",{bg:"room"}),
     s("うち、料理がいちばん好きなんだよ〜。作る人の顔が、食べた人の笑顔になるんだもん〜！",{fx:null}),
     N("もぐボンがまな板を叩く音が、リズミカルに響く。トントン、ジュワッ、ぐつぐつ。"),
     s("{p}しゃん、味見してくれる〜？ はい、あーん〜！",{fx:"happy"}),
@@ -1104,7 +1104,7 @@ function routeGreen(){
       O("実は、ちょっと塩辛い",0,[s("えぇ〜〜！？",{fx:"shake"}),N("もぐボンは味見をして、もう一度味見をして、さらに三回味見をした。"),s("ほんとだ……。しょっぱい……〜。うちとしたことが……〜。",{fx:"droop"})])
     ),
 
-    N("夕方。小屋のテーブルで、もぐボンがもじもじしていた。",{bg:"sunset"}),
+    N("翌日の夕方。小屋のテーブルで、もぐボンがもじもじしていた。",{bg:"sunset"}),
     s("{p}しゃん〜。うち、ひとつ、聞いてもいいかな〜。",{fx:null}),
     s("あのね〜……最近うち、ちょっと、おなかのお肉が……その……〜。"),
     N("ダイエットの話題は、もぐボンにとって地雷である。"),
@@ -1191,7 +1191,7 @@ function routePurple(){
       O("一緒にお昼寝しよう",2,[s("……天才。……それが、いちばん、幸せ。",{fx:"happy"}),s("……起きたら、ホットミルク。……そのあと、また、ねむ。……完璧。")])
     ),
 
-    N("その日の夕方。ねむボンが、まじめな顔で{p}を見つめた。",{bg:"sunset"}),
+    N("翌日の夕方。ねむボンが、まじめな顔で{p}を見つめた。",{bg:"sunset"}),
     s("……{p}。……ぼく、ね。……ことば、すくないけど。",{fx:null,pose:1}),
     s("……{p}のこと、すき。……いっしょに寝ても、いいって思う、ひとだから。"),
     s("……きみの、返事は。",{fx:null}),
@@ -1238,7 +1238,7 @@ function routePink(){
       O("途中で飽きて帰る",0,[s("あ、あの……？ ……{p}さま……？",{fx:"droop",pose:2}),N("てれボンは、日が暮れるまで茂みの中でひとりで隠れていた。")])
     ),
 
-    N("夕方。てれボンが、手作りのオムライスを持ってきてくれた。",{bg:"sunset"}),
+    N("翌日の夕方。てれボンが、手作りのオムライスを持ってきてくれた。",{bg:"sunset"}),
     s("あの……オムライス、好きなんです。……よろしければ、いっしょに。",{fx:null}),
     s("ケチャップで、文字を書かせていただきますね……。",{fx:null}),
     N("てれボンは、ケチャップでオムライスに『{p}』と書こうとして……途中で手が止まった。"),
@@ -1674,7 +1674,7 @@ function seasonBlock(c){
   var s=SEA[seasonKey()], opts=s.opts.map(function(o,i){
     var rs=o[1]>=2?[S(s.who[c.id],{fx:"happy"})]:(o[1]===1?[N("ふたりの顔に、ふんわり笑みが広がった。"),S("……ありがと。",{fx:"happy"})]:[N("……なんだか、気まずい空気が流れた。"),S("……はあ。",{fx:"droop"})]);
     return O(o[0],o[1],rs)});
-  return [N(s.intro.replace("{who}",c.name),{bg:s.bg,sprite:true}),S(s.who[c.id],{fx:null}),C.apply(null,opts)];
+  return [N("それから、ふたりは何度か顔を合わせて、季節がひとつ、めぐった。",{bg:s.bg,sprite:false}),N(s.intro.replace("{who}",c.name),{bg:s.bg,sprite:true}),S(s.who[c.id],{fx:null}),C.apply(null,opts)];
 }
 /* ---------- ミニゲーム(タイミング) ---------- */
 var MINI={
@@ -2571,7 +2571,7 @@ function buildRecall(){
     var ks=Object.keys(SCNS).filter(function(k){return SCNS[k].id===c.id}); if(!ks.length)return; any=true;
     var h=document.createElement("b"); h.textContent=c.name+"（"+ks.length+"場面）"; box.appendChild(h);
     ks.sort(function(a,b){return SCNS[a].day-SCNS[b].day});
-    ks.forEach(function(k){var s=SCNS[k],b=document.createElement("button"); b.type="button"; b.textContent=s.day+"日目　"+s.title+"…";
+    ks.forEach(function(k){var s=SCNS[k],b=document.createElement("button"); b.type="button"; b.textContent="第"+s.day+"章　"+s.title+"…";
       b.onclick=function(){beep(700,.05);var r=$("recRead");r.innerHTML="";s.lines.forEach(function(l){var p=document.createElement("p");if(l[0]){var i=document.createElement("i");i.textContent=l[0]+"：";p.appendChild(i)}p.appendChild(document.createTextNode(l[1]));r.appendChild(p)});r.style.display="block";r.scrollTop=0;r.scrollIntoView({block:"nearest"})};
       box.appendChild(b)});
   });
@@ -2594,7 +2594,7 @@ var ACH=[
  ["r","約束は守る","ライバルより先約を選んで結ばれる",function(x){return (x.k==="love"||x.k==="special")&&x.F&&x.F.R}],
  ["h","そっと寄り添った","ひょえボンの、ほやほや返りの夜に寄り添う",function(x){return x.c&&x.c.id==="blue"&&x.F&&x.F.H}],
  ["rep","もういちど、同じ相手と","同じボンのラブエンドを2回見る",function(x){return x.rep}],
- ["d4","4日間をかけぬけた","4日目まで物語を進める",null],
+ ["d4","最終章までかけぬけた","第4章まで物語を進める",null],
  ["max","だいすき！","好感度が「だいすき」になる",null],
  ["mem","思い出コレクター","場面回想に50場面ためる",function(x){return Object.keys(SCNS).length>=50}]
 ];
@@ -2813,7 +2813,7 @@ function makeCard(cb){
   x.font="bold 44px sans-serif"; var tl=wrapText(x,L.title,W-100); tl.forEach(function(s,k){x.fillText(s,W/2,150+k*54)});
   var ty=150+tl.length*54;
   x.font="bold 30px sans-serif"; x.fillText(L.P+" × "+(c?c.name:""),W/2,ty+20);
-  x.font="24px sans-serif"; x.fillText("♡ "+L.pts+"　／　"+L.day+"日目",W/2,ty+60);
+  x.font="24px sans-serif"; x.fillText("♡ "+L.pts+"　／　"+"第"+L.day+"章",W/2,ty+60);
   function finish(){
     x.textAlign="left"; x.font="22px sans-serif"; x.fillStyle="#3b2f2f";
     var tx=L.text.replace(/\s+/g," "); var ls=wrapText(x,tx,W-120).slice(0,5); if(wrapText(x,tx,W-120).length>5)ls[4]=ls[4].slice(0,-1)+"…";
