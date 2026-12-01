@@ -117,6 +117,14 @@ html,body{margin:0;height:100%;background:#1c1a2e;font-family:"Zen Maru Gothic",
 .alc{background:rgba(255,255,255,.14);border-radius:12px;padding:calc(10px*var(--u)) calc(12px*var(--u));font-size:calc(13px*var(--u));line-height:1.7}
 .alc b{display:block;margin-bottom:4px}
 .alc i{display:block;font-style:normal;opacity:.92}
+#sRecall{justify-content:flex-start;overflow-y:auto;padding-top:calc(env(safe-area-inset-top) + 18px);gap:calc(10px*var(--u))}#sRecall h2{margin:0;font-size:calc(22px*var(--u))}
+#recList{width:100%;display:flex;flex-direction:column;gap:6px}#recList b{margin-top:8px;font-size:14px}
+#recList button{text-align:left;padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,.15);background:#fff;font:inherit;font-size:13px}
+#sAch{justify-content:flex-start;overflow-y:auto;padding-top:calc(env(safe-area-inset-top) + 18px);gap:calc(10px*var(--u))}#sAch h2{margin:0;font-size:calc(22px*var(--u))}
+#achList{width:100%;display:flex;flex-direction:column;gap:6px}.ach{background:#fff;border-radius:10px;padding:8px 10px;text-align:left;font-size:13px;opacity:.6}.ach.on{opacity:1;border:2px solid #ffc94d}.ach b{display:block}.ach small{opacity:.8}
+#aftBox{display:none;width:100%;max-height:30vh;overflow-y:auto;background:rgba(255,255,255,.92);border-radius:12px;padding:10px;font-size:13px;line-height:1.7;text-align:left}
+#recRead{display:none;width:100%;max-height:45vh;overflow-y:auto;background:#fff;border-radius:12px;padding:10px;font-size:13px;line-height:1.7;text-align:left}
+#recRead p{margin:0 0 6px}#recRead i{font-style:normal;font-weight:900;color:var(--acc,#e75480)}
 #sGallery h2{margin:0;font-size:calc(22px*var(--u))}
 #galList{width:min(380px,100%);display:flex;flex-direction:column;gap:calc(10px*var(--u));text-align:left}
 .gcar{background:rgba(255,255,255,.14);border-radius:14px;padding:calc(8px*var(--u)) calc(10px*var(--u))}
@@ -130,7 +138,7 @@ html,body{margin:0;height:100%;background:#1c1a2e;font-family:"Zen Maru Gothic",
 #galDetail b{display:block;font-size:calc(16px*var(--u));margin-bottom:4px}
 #hr{display:flex;gap:calc(4px*var(--u));pointer-events:none}
 #hr button{width:31px!important;min-width:0}#btnAuto{font-size:calc(10px*var(--u))!important}
-#hearts{white-space:nowrap}
+#hearts{white-space:nowrap;border-radius:16px!important;text-align:center}#hearts .stg{display:block;font-size:calc(10px*var(--u));font-weight:700;color:#d6336c;line-height:1.1;margin-top:1px}
 #sEnd{justify-content:flex-start;overflow-y:auto;padding-top:calc(env(safe-area-inset-top) + 58px);padding-bottom:calc(env(safe-area-inset-bottom) + 22px);gap:calc(10px*var(--u))}
 #sEnd .btn{flex:0 0 auto;padding-top:9px;padding-bottom:9px}
 #btnLog,#btnSkip{pointer-events:auto;background:rgba(255,255,255,.85);border:0;border-radius:999px;width:36px;height:32px;font-size:calc(15px*var(--u))}
@@ -152,6 +160,11 @@ html,body{margin:0;height:100%;background:#1c1a2e;font-family:"Zen Maru Gothic",
 #logList .ln{opacity:.8;font-style:italic}
 #btnMenu{pointer-events:auto;background:rgba(255,255,255,.85);border:0;border-radius:999px;width:36px;height:32px;font-size:calc(16px*var(--u))}
 #snd{pointer-events:auto;background:rgba(255,255,255,.85);border:0;border-radius:999px;width:36px;height:32px;font-size:calc(16px*var(--u))}
+#dayCard{position:absolute;inset:0;z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(10px*var(--u));background:linear-gradient(160deg,#2b2350,#6b3f8f 55%,#d9709c);color:#fff;opacity:0;transition:opacity .5s;text-align:center}
+#dayCard.show{display:flex}#dayCard.on{opacity:1}
+#dayCard small{font-size:calc(16px*var(--u));letter-spacing:.3em;opacity:.85}
+#dayCard b{font-size:calc(64px*var(--u));font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+#dayCard span{font-size:calc(22px*var(--u));font-weight:700}
 #toast{position:absolute;left:50%;top:18%;transform:translate(-50%,0);font-size:calc(26px*var(--u));font-weight:900;color:#ff5a8a;text-shadow:0 2px 0 #fff,0 0 8px #fff;opacity:0;pointer-events:none}
 #toast.go{animation:tst 1.1s ease-out}
 @keyframes tst{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
@@ -220,6 +233,7 @@ html,body{margin:0;height:100%;background:#1c1a2e;font-family:"Zen Maru Gothic",
   <div id="sprite"><img id="spr" alt="" src=""></div>
   <div id="hud"><div id="hearts">♡ 0</div><div id="hr"><button id="btnLog" aria-label="会話ログ">📜</button><button id="btnSkip" aria-label="既読スキップ" aria-pressed="false">⏩</button><button id="btnAuto" aria-label="オート送り" aria-pressed="false">AUTO</button><button id="btnMenu" aria-label="メニュー">☰</button><button id="snd" aria-label="おと">🔊</button></div></div>
   <div id="toast"></div>
+  <div id="dayCard"><small id="dcS"></small><b id="dcN"></b><span id="dcT"></span></div>
   <div id="win"><div id="name"></div><div id="txt"></div><div id="next">▼</div></div>
   <div id="choices"></div>
 
@@ -232,7 +246,7 @@ html,body{margin:0;height:100%;background:#1c1a2e;font-family:"Zen Maru Gothic",
     <div id="introCard" aria-live="polite"><div id="introName"></div><div id="introBody"><p id="titleLine"></p></div></div>
     <button class="btn" id="btnStart">♥ はじめる</button>
     <button id="btnTok" aria-label="BonTok"><span class="dot" id="tokDot"></span><span id="tokIco"></span>BonTok</button>
-    <div id="titleBtns"><button class="btn sub" id="btnCont">つづきから</button><button class="btn sub" id="btnGal">エンディング一覧</button><button class="btn sub" id="btnAlb">思い出アルバム</button><button class="btn sub" id="btnAll" style="display:none">🎉 全員集合</button><button class="btn sub" id="btnOmake" style="display:none">🎁 おまけ劇場</button><button class="btn sub" id="btnSet">せってい</button></div>
+    <div id="titleBtns"><button class="btn sub" id="btnCont">つづきから</button><button class="btn sub" id="btnGal">エンディング一覧</button><button class="btn sub" id="btnAlb">思い出アルバム</button><button class="btn sub" id="btnRec">📖 場面回想</button><button class="btn sub" id="btnAch">🏆 実績</button><button class="btn sub" id="btnAll" style="display:none">🎉 全員集合</button><button class="btn sub" id="btnOmake" style="display:none">🎁 おまけ劇場</button><button class="btn sub" id="btnSet">せってい</button></div>
     <p id="endCount"></p>
     <p id="copyr">© BON CREATIONS</p>
   </div>
@@ -283,6 +297,19 @@ html,body{margin:0;height:100%;background:#1c1a2e;font-family:"Zen Maru Gothic",
     <div id="galDetail" role="region" aria-live="polite"></div>
     <button class="btn sub" id="galBack">もどる</button>
   </div>
+  <div class="screen" id="sAch">
+    <h2>実績</h2>
+    <p id="achNote" style="margin:0;font-size:13px"></p>
+    <div id="achList"></div>
+    <button class="btn sub" id="achBack">もどる</button>
+  </div>
+  <div class="screen" id="sRecall">
+    <h2>場面回想</h2>
+    <p style="margin:0;font-size:13px">いちど見た場面を、もういちど読めるよ。</p>
+    <div id="recList"></div>
+    <div id="recRead"></div>
+    <button class="btn sub" id="recBack">もどる</button>
+  </div>
   <div class="screen" id="sAlbum">
     <h2 style="margin:0;font-size:22px">思い出アルバム</h2>
     <p id="albCount" style="margin:0;font-size:13px"></p>
@@ -321,6 +348,8 @@ html,body{margin:0;height:100%;background:#1c1a2e;font-family:"Zen Maru Gothic",
     <p id="endText"></p>
     <p id="endCount2"></p>
     <button class="btn sub" id="btnTree">🌿 えらんだ道を見る</button>
+    <button class="btn sub" id="btnAft">📖 その後のふたり</button>
+    <div id="aftBox"></div>
     <button class="btn sub" id="btnCard">🖼 エンドカードを保存</button>
     <button class="btn sub" id="btnRetry">🔁 さいごの選択からやり直す</button>
     <button class="btn" id="btnAgain">もういちど</button>
@@ -407,6 +436,21 @@ function bgmSet(k){
 }
 function bgmStop(){bgmTrack=null;if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}}
 function sfxSeq(fs,w,v,gap,d){ if(!soundOn||!ensureAc())return; var t=ac.currentTime+.02; fs.forEach(function(f,i){tone(f,t+i*gap,d||gap*1.6,w,v)}) }
+/* ボイス風SE：ボンごとに高さ・音色が違う */
+var VOICE={"おこボン":{f:[330,392,349],w:"sawtooth",v:.5,g:.03},"にこボン":{f:[740,880,784,988],w:"triangle",v:.9,g:.026},"ひょえボン":{f:[880,988,932],w:"sine",v:1,g:.03,vib:1},
+ "もぐボン":{f:[440,494,466],w:"triangle",v:.9,g:.028},"ねむボン":{f:[262,294,277],w:"sine",v:.9,g:.03},"てれボン":{f:[698,784,740],w:"sine",v:.9,g:.026},"にじボン":{f:[220,247,196],w:"triangle",v:.8,g:.028}};
+var vIdx=0;
+function voiceTick(who){
+  var V=VOICE[who]; if(!V||!soundOn||!ensureAc())return;
+  var f=V.f[(vIdx++)%V.f.length]; try{var t0=ac.currentTime+.01; tone(f,t0,.045,V.w,V.g*VM[VI]*1.6); if(V.vib)tone(f*1.06,t0+.03,.04,V.w,V.g*VM[VI]*1.2)}catch(e){}
+}
+function voiceBon(who,text){
+  var V=VOICE[who]; if(!V||!soundOn||!ensureAc())return;
+  if(!/(ボン[！!？?]|ボーン|ボンッ|ボン…)/.test(text.slice(0,24)))return;
+  var q=/[？?]/.test(text.slice(0,24)), b=V.f[0]*(q?1:1), fs=q?[b,b*1.5]:[b*1.25,b];
+  if(/ボーン/.test(text.slice(0,24)))fs=[b,b*1.25,b*1.5];
+  try{var t0=ac.currentTime+.05; fs.forEach(function(f,i){tone(f,t0+i*.09,.12,V.w,V.g*VM[VI]*2.2)})}catch(e){}
+}
 function sfx(k){
   var M={good:[[660,880,1100],"triangle",.12,.07],great:[[660,880,1100,1320],"triangle",.14,.07],ok:[[600,720],"triangle",.1,.07],
     meh:[[400,360],"triangle",.1,.1],bad:[[330,262,196],"square",.07,.1],
@@ -438,9 +482,12 @@ function fx(k){
   var xl=XP[CUR.id]&&XP[CUR.id][k||"n"]; if(xl&&xl.length&&IMGSX[CUR.id]&&Math.random()<.6)i=xl[Math.floor(Math.random()*xl.length)];
   setPose(i);
 }
+var STG=[[0,"はじめまして"],[.25,"気になる"],[.5,"どきどき"],[.75,"あと一歩"],[1,"だいすき"]], lastStg=-1;
+function stageOf(){var r=CUR?pts/CUR.love:0,k=0;for(var i=0;i<STG.length;i++)if(r>=STG[i][0])k=i;return k}
 function hearts(){
   var e=$("hearts"),mx=CUR?CUR.love:10,pc=Math.max(0,Math.min(100,pts/mx*100)),fr=CUR?Math.min(100,CUR.friend/mx*100):50;
-  e.innerHTML='<span class="hn">♡ '+pts+'</span><span class="hg'+(CUR&&pts>=CUR.love?" full":"")+'"><i style="width:'+pc+'%"></i><b style="left:'+fr+'%"></b></span><span class="dy">'+day+'日目</span>'}
+  e.innerHTML='<span class="hn">♡ '+pts+'</span><span class="hg'+(CUR&&pts>=CUR.love?" full":"")+'"><i style="width:'+pc+'%"></i><b style="left:'+fr+'%"></b></span><span class="dy">'+day+'日目</span><small class="stg">'+STG[stageOf()][1]+'</small>';
+  var sk=stageOf(); if(lastStg>=0&&sk>lastStg){setTimeout(function(){toast("💗 "+(CUR?CUR.name:"")+"との関係：「"+STG[sk][1]+"」");sfx("great")},500)} if(sk>=4)achGet("max",1800); lastStg=sk}
 function toast(t){var e=$("toast");e.textContent=t;e.classList.remove("go");void e.offsetWidth;e.classList.add("go")}
 var SPK="";
 var HON={"おこボン":"","にこボン":"ちゃん","ひょえボン":"さん","もぐボン":"っち","ねむボン":"","てれボン":"さん","にじボン":"ボン"};
@@ -473,12 +520,16 @@ function setSkip(on){
     if(!busy)skipT=setTimeout(function(){if(skipOn&&!typing&&!busy&&inPlay())step()},55);
   }
 }
+var SCN=null, SCNS={}; try{SCNS=JSON.parse(localStorage.getItem("bonKoiScenes")||"{}")}catch(e){}
+function scnFlush(){ if(SCN&&SCN.lines.length>0){ SCNS[SCN.key]=SCN; var ks=Object.keys(SCNS); if(ks.length>260)delete SCNS[ks[0]]; lsSet("bonKoiScenes",JSON.stringify(SCNS)) } }
+function scnStart(title,node){ scnFlush(); if(!CUR){SCN=null;return} SCN={key:CUR.id+"|"+day+"|"+hashStr(title),id:CUR.id,day:day,title:title.replace(/\s+/g," ").slice(0,24),lines:[]} }
 function say(who,text){
   SPK=who||"";
   $("win").classList.add("show");
   $("name").textContent=who==="p"?(G==="m"?"♂ ":"♀ ")+P:(who||"");
   fullText=sub(text);
   LOG.push({w:$("name").textContent,t:fullText}); if(LOG.length>300)LOG.shift();
+  if(!SCN||(who===""&&curNode&&curNode.bg&&SCN.lines.length>0))scnStart(fullText); if(SCN&&SCN.lines.length<70)SCN.lines.push([$("name").textContent,fullText]);
   var rh=hashStr((CUR?CUR.id:"")+"|"+text), wasRead=!!READ[rh];
   if(!wasRead){READ[rh]=1;readDirty++;if(readDirty>=12)saveRead()}
   clearTimeout(skipT);
@@ -486,12 +537,13 @@ function say(who,text){
     if(wasRead){clearInterval(typing);typing=null;$("txt").textContent=fullText;$("next").style.display="block";skipT=setTimeout(function(){if(skipOn&&!typing&&!busy)step()},55);return}
     setSkip(false);
   }
+  voiceBon(who,fullText);
   var i=0; $("txt").textContent=""; $("next").style.display="none";
   clearInterval(typing); typing=null;
   if(TY[SPD]===0){$("txt").textContent=fullText;$("next").style.display="block";return}
   typing=setInterval(function(){
     i++; $("txt").textContent=fullText.slice(0,i);
-    if(i%3===1)beep(who==="p"?520:760,.03);
+    if(i%3===1){ if(who==="p")beep(520,.03); else if(VOICE[who])voiceTick(who); else beep(760,.03) }
     if(i>=fullText.length){clearInterval(typing);typing=null;$("next").style.display="block"}
   },TY[SPD]);
 }
@@ -502,6 +554,7 @@ function step(){
   if(busy)return;
   var n=queue.shift();
   if(!n){return}
+  if(n.minPts&&CUR&&pts<CUR.friend){step();return}
   if(n.cond){var ng=n.cond.charAt(0)==="!",fl=ng?n.cond.slice(1):n.cond; if(!!F[fl]===ng){step();return}}
   curNode=n;
   if(n.bg)setBg(n.bg);
@@ -516,9 +569,19 @@ function step(){
   else if(n.t==="choice"){ showChoices(n) }
   else if(n.t==="end"){ ending(n.key) }
   else if(n.t==="mini"){ showMini(n) }
+  else if(n.t==="day"){ showDay(n) }
   else step();
 }
 
+function showDay(n){
+  scnFlush(); SCN=null; busy=true; day=n.n; if(n.n>=4)achGet("d4",2600); hearts(); $("win").classList.remove("show"); $("choices").classList.remove("show");
+  var el=$("dayCard"); $("dcS").textContent=CUR?CUR.name+"との":""; $("dcN").textContent=n.n+"日目"; $("dcT").textContent=n.title||"";
+  el.classList.add("show"); void el.offsetWidth; el.classList.add("on"); beep(880,.08);
+  try{LASTCH=JSON.stringify(makeSave());lsSet(SKEY+"A",LASTCH);refreshCont()}catch(e){}
+  var done=false,quick=skipOn;
+  function fin(){ if(done)return; done=true; el.classList.remove("on"); setTimeout(function(){el.classList.remove("show");busy=false;step()},450); el.onclick=null }
+  el.onclick=fin; setTimeout(fin,quick?500:2400);
+}
 function showChoices(n){
   busy=true; autoSave(); $("win").classList.remove("show");
   var box=$("choices"); box.innerHTML="";
@@ -529,7 +592,7 @@ function showChoices(n){
     b.onclick=function(){
       box.classList.remove("show"); busy=false; sfx(o.pts>=2?"great":(o.pts===1?"good":(o.pts===0?"meh":"bad")));
       HIST.push({o:n.opts.map(function(x){SPK="p";return [sub(x.label),x.pts]}),p:n.opts.indexOf(o),d:day}); SPK="";
-      pts+=o.pts; day++; hearts(); {var pp=document.createElement("div");pp.className="pop"+(o.pts<0?" neg":(o.pts===0?" zero":""));pp.textContent=o.pts>0?"♡+"+o.pts:(o.pts<0?"♡−"+(-o.pts):"♡±0");$("app").appendChild(pp);setTimeout(function(){pp.remove()},1200)}
+      pts+=o.pts; hearts(); {var pp=document.createElement("div");pp.className="pop"+(o.pts<0?" neg":(o.pts===0?" zero":""));pp.textContent=o.pts>0?"♡+"+o.pts:(o.pts<0?"♡−"+(-o.pts):"♡±0");$("app").appendChild(pp);setTimeout(function(){pp.remove()},1200)}
       if(o.flag)F[o.flag]=1;
       if(o.pts>=2){var fs=null;for(var qi=0;qi<o.res.length;qi++){if(o.res[qi].t==="say"&&o.res[qi].who&&o.res[qi].who!=="p"){fs=o.res[qi];break}}
         if(fs){SPK="p";var al=sub(o.label);SPK=fs.who;var at=sub(fs.text);SPK="";albAdd(CUR.id,al,at)}}
@@ -546,14 +609,29 @@ function showChoices(n){
   box.classList.add("show");
 }
 
+var AFT={"red_love": "それからの毎朝六時。町の真ん中には、ふたり分のおにぎりと、タオルと水筒があった。\\n勝負の記録ノートの最後のページには、小さな字で、こう書いてある。\\n『勝敗：引き分け。理由：いっしょにいると、どうでもよくなるから』", "red_friend": "ライバルエンドのあとも、毎朝六時の勝負は続いた。通算成績は、どちらも譲らない。\\nただ、勝負のあとに半分こするおにぎりだけは、いつのまにか、おこボンのほうから差し出すようになった。", "red_sad": "家出から三時間後。おこボンは、町のはずれのベンチで、おにぎりを抱えて座っていた。\\n「……迎えにきなさいって、言ったでしょ」\\n次の朝六時。ふたりは、何もなかった顔で、もういちど町の真ん中で会った。", "red_leave": "ぷいっと帰ったおこボンは、ジムでサンドバッグ相手に、三十分、ひとり勝負をした。結果は引き分け。\\n夕方、玄関に出てみると、冷めかけのおにぎりが、そっと置いてあった。\\n『……また、明日の朝六時』", "red_special": "朝六時のおにぎりは、いつしか町の名物になった。\\n通りかかったボンたちが「おこボンの勝負は、おにぎりで終わるんだって」とささやく。\\nおこボンは、赤い耳のまま、聞こえないふりをしている。", "yellow_love": "ひまわりの季節、にこボンは旅の予定を、ぜんぶ「ふたり旅」に書き直した。\\n出発の朝も、帰ってきた夜も、いちばんに会うのは{p}。\\nポテトは半分こ。ただし、にこボンの分は、ちょっとだけ多い。", "yellow_friend": "親友になったふたりは、カラオケ店で、閉店まで歌った。\\nバイト仲間いわく「あの二人の部屋だけ、いつも一番にぎやか」。\\n次の日も、その次の日も、約束はいらなかった。", "yellow_sad": "ひとりぼっちの夜、にこボンは、ひとりでダンスの練習をした。でも、ふと足がとまった。\\n「……やっぱり、だれかに見てほしいな」\\n翌朝、公園のベンチには、{p}が、先に座っていた。", "yellow_leave": "しばらくひとりになったにこボンは、いつもの歌を、ちいさな声で歌った。\\n三日目の朝、ポテトのにおいが、また町に戻ってきた。\\n「……ただいま、みんな」笑顔は、少しだけ、新しい形をしていた。", "yellow_special": "ポテトパーティの翌日。広場には、食べきれなかったポテトと、大きな横断幕が残っていた。\\n『ありがとう、{p}ちゃん』\\nいちばん下に、七人分の手形がならんでいる。にこボンのが、いちばん大きかった。", "blue_love": "こわい夜は、いまでもたまにある。そんな夜、ひょえボンは、ちいさな声で「ボン……」と{p}のそばに寄ってくる。\\n{p}は、だまって、となりに座る。\\n朝になると、ぬいぐるみの帽子が、ふたつ、縫い上がっていた。", "blue_friend": "おにぎりを半分こして食べる日が、ひょえボンの毎日になった。\\nのりの目は、まだちょっとこわい。でも、{p}がとなりにいると、いつのまにか、にらめっこで勝てるようになった。", "blue_sad": "毛布の中のひょえボンは、おにぎりを、ひと口だけ食べた。\\n次の朝、ドアが、ほんの少しだけ、開いていた。\\n「……あの。きのうは、ごめんね」ちいさな声が、ドアの向こうから聞こえた。", "blue_leave": "しばらくして、ひょえボンの部屋の前に、犬のハンカチが、そっと置かれていた。\\n端っこに、不ぞろいな縫い目で、小さな文字が縫ってある。\\n『もうちょっとだけ、待ってて』", "blue_special": "あさやけエンドの朝、ひょえボンは、はじめて、ひとりで窓を開けた。\\n「ボン、朝があいさつしてくれたの、わかったよ」\\nそれからは、毎朝、{p}が来る前に窓をあけて待っている。もちろん、忘れ物の確認も、ばっちりだ。", "green_love": "もぐボンの台所には、ふたつ並んだお茶碗が、ずっと置かれることになった。\\n「{p}しゃんの好きなもの、全部覚えたよ〜」\\n一日の終わりは、いつも、声をそろえて「ボーン！ いただきます！」", "green_friend": "ごはん友だちのふたりは、毎日、居間のちゃぶ台でいっしょに食べた。\\nもぐボンは、メニューに「{p}しゃん用」を、そっと足した。\\n「特別じゃないよ〜、ただの、おいしい用〜」と、にこにこしながら。", "green_sad": "空腹のまま帰ったもぐボンは、台所で、はっと気づいた。\\n「……味見してくれる人が、いない〜」\\n翌朝、ちゃぶ台には、ふたり分のお味噌汁が、湯気をたてて、並んでいた。", "green_leave": "「本日閉店」の貼り紙は、三日で、はがされた。\\n『再開しました。今日のおすすめ：あたたかいごはん』\\n貼り紙の隅に、小さな字で、こう添えてある。『{p}しゃんの席、空いてます〜』", "green_special": "ふたりのお弁当は、毎日、ふたり分。ときどき、ほかのボンの分まで、くっついてくる。\\n「だって、おわけっこの日だもん〜」\\nもぐボンの台所は、今日も、いちばん、いいにおいがする。", "purple_love": "ねむボンの夢の日記は、{p}の話で、どんどん埋まっていった。\\n『きょうも、いっしょに寝た。ゆめでも、いっしょだった』\\nときどき、ページの端に、ちいさな寝顔のらくがきが、描き足されている。", "purple_friend": "ホットミルクのカップは、いつのまにか、ふたつになった。\\n縁側のひなたに、ふたりで座って、ぽかぽかを分け合う午後。\\nねむボンは、三分もたたないうちに、{p}の肩で、寝息をたてはじめた。", "purple_sad": "ねむボンの夢の日記の最後のページには、『ごめん。眠すぎた』のあとに、もう一行、増えていた。\\n『つぎは、ちゃんと、おきてる』\\n次の朝、縁側には、ブランケットが、ふたり分、用意されていた。", "purple_leave": "枕を抱えて帰ったねむボンは、夢の中で、{p}に会いにいった。\\n「……ごめん。起きたら、ちゃんと、言う」\\n翌日、縁側に、あたたかいホットミルクが、ひとつ、置いてあった。", "purple_special": "同じ夢は、一度きりでは終わらなかった。ミルクの湖の向こうに、小さな家が建ちはじめた。\\nねむボンの日記には、こう書かれている。『この家の鍵は、ふたり分』\\n朝になると、ふたりとも、少しだけ、寝坊した。", "pink_love": "てれボンの詩のノートには、新しい章が加わった。題は『最初の読者』。\\n{p}が読むたび、てれボンの耳は、真っ赤になる。\\nでも、ノートを閉じることは、もうしなくなった。", "pink_friend": "ポケットの中の『ありがとう』は、{p}の宝物になった。\\nてれボンは、こころ文庫で、しおりボンに、こっそり相談している。\\n「ともだちに、返事の詩を書くには、どうしたら……」しおりボンは、にこにこと、見守っている。", "pink_sad": "木の陰に隠れたてれボンは、しばらくして、そっと顔を出した。\\n落とした詩は、{p}が、ちゃんと拾っていた。\\n「……あの。それ、返して、ください」ふたりは、顔を見合わせて、ちいさく笑った。", "pink_leave": "風になって帰ったてれボンは、その夜、続きの詩を書いた。\\n『逃げた先で 気づいた 追いかけてほしかったと』\\n翌朝、こころ文庫の窓辺には、一枚の便箋と、{p}の席が、そっと空けてあった。", "pink_special": "ふたりの連詩は、一冊のノートになった。\\nページが増えるたびに、ちいさな星のシールが、ひとつずつ貼られていく。\\n「冬の星空は、これで、ふたり分です」と、てれボンは、頬を染めて笑った。", "rainbow_love": "にじボンの原稿机には、新しい題名の紙が貼られた。『{p}と我輩』。中身は、まだ白紙。\\n「白紙のほうが、これから何でも書けるではないか」と、にじボンは得意げに笑う。\\nふたりの観察日記は、一日たりとも、欠かされない。", "rainbow_friend": "第一号お友だち(仮)の「(仮)」は、ひと月後、こっそり外された。\\n博物館のアナウンスで、にじボンは、こほんと咳払いをして言った。\\n「本日の特別ゲストは、我輩の、正式な友人である」", "rainbow_sad": "しょボンとつぶやいたにじボンは、翌日、いつもの調子で、博物館に立っていた。\\n「昨日の敗北は、今日の序文である！」\\nそして、{p}が来るのを、入口で、三十分、待っていた。もちろん、偶然である、と主張している。", "rainbow_leave": "薄く消えた虹は、夕方、また町の空にかかっていた。\\nにじボンは、博物館の窓から、それをながめて、ひとり、うなずく。\\n「……次の章の書き出しを、考えておくとするか」机の上の柿が、いつもより、よく熟れていた。", "rainbow_special": "『雨あがりの宝物』は、博物館の入口の本棚に、そっと並べられた。\\n館内アナウンスで、にじボンは言う。「本日の推薦図書である。共著者の名は、あえて申さぬ」\\n{p}は、その放送を聞きながら、にじボンのとなりで、笑っていた。"};
+var LASTSEEN2={}; try{LASTSEEN2=JSON.parse(localStorage.getItem("bonKoiSeen2")||"{}")}catch(e){}
+var HIL={
+ red:"……ずっと、あんたのこと、考えてたのよ。……勝負より、ずっと。",
+ yellow:"わたしね、今日のこと、ぜったい、一生わすれないよ！",
+ blue:"……ボン、いまなら、雷が鳴っても、こわくない……かも。",
+ green:"うち、今日のごはん、一生わすれないよ〜。……胸がいっぱいで、おなか、すかないや〜。",
+ purple:"……ん……。……ゆめじゃ、ない……よね……。……ほっぺ、つねっても……いい……？",
+ pink:"……わ、私……いま、いちばん、いい詩が書けそうです……。",
+ rainbow:"……ふっ。我輩の長き筆の中で、最も美しい一行が、ここに生まれた。"};
 function ending(key){
+  scnFlush(); SCN=null;
   setSkip(false); saveRead();
-  var c=CUR, k=key||(pts>=c.love?((F.A&&F.B&&c.ends.special)?"special":"love"):(pts>=c.friend?"friend":"sad"));
+  var c=CUR, k=key||(pts>=c.love?((F.A&&F.B&&(c.id!=="blue"||F.H)&&c.ends.special)?"special":"love"):(pts>=c.friend?"friend":"sad"));
   if(!key&&(k==="love"||k==="special")){
     var cf=CONF[c.id];
-    queue=[N("ゆうぐれの帰り道。ふたりの足が、ふっと止まった。さっきの言葉の続きを、ちゃんと伝えるなら、今だ。",{bg:"clear",sprite:true}),S(cf.ask,{fx:"happy"}),
-      C(O("好きです。つきあってください！",1,[S(cf.yes,{fx:"jump"}),{t:"end",key:k}]),
-        O("……今のままが、いちばん心地いいから",1,[N("ふたりは顔を見合わせて、ちいさく笑った。この距離も、きっと大切な宝物。"),{t:"end",key:"friend"}]))];
+    var pre=[],hi=(pts>=c.love+3)?[S(HIL[c.id],{fx:"happy"})]:[];
+    if(F.Z)pre.push(N("「今夜、伝える」と決めたから、言葉は、まっすぐ出てきた。"));
+    if(F.W)pre.push(N("「もう少しだけそばにいたい」と言った、あの夜の気持ちを、{p}は、ちゃんと言葉にした。"));
+    if(F.M)pre.push(N("迷いながらも、ここまで来た。……でも、もう、迷いはなかった。"));
+    queue=[N("ゆうぐれの帰り道。ふたりの足が、ふっと止まった。さっきの言葉の続きを、ちゃんと伝えるなら、今だ。",{bg:"clear",sprite:true})].concat(pre,[S(cf.ask,{fx:"happy"}),
+      C(O("好きです。つきあってください！",1,[S(cf.yes,{fx:"jump"})].concat(hi,[{t:"end",key:k}])),
+        O("……今のままが、いちばん心地いいから",1,[N("ふたりは顔を見合わせて、ちいさく笑った。この距離も、きっと大切な宝物。"),{t:"end",key:"friend"}]))]);
     step(); return;
   }
   var e=c.ends[k];
@@ -562,6 +640,9 @@ function ending(key){
   saveSeen(c.id+"_"+k); showCount(); buildCards(); tokBadge();
   bgmStop(); sfx(k); setTimeout(function(){if(!$("sEnd").classList.contains("show"))return;bgmSet("neutral")},3200);
   $("win").classList.remove("show"); $("sprite").classList.remove("show");
+  var af=AFT[c.id+"_"+k]; $("btnAft").style.display=af?"":"none"; $("aftBox").style.display="none"; $("aftBox").innerHTML=af?sub(af).replace(/\n/g,"<br>"):"";
+  achCheck({k:k,c:c,F:F,rep:!!(seen[c.id+"_love"]||seen[c.id+"_special"])&&(k==="love"||k==="special")&&!!LASTSEEN2[c.id+k]});
+  LASTSEEN2[c.id+k]=1; try{lsSet("bonKoiSeen2",JSON.stringify(LASTSEEN2))}catch(e){}
   SPK=""; $("endTitle").textContent=e.title; $("endText").innerHTML=sub(e.text).replace(/\n/g,"<br>");
   if((k==="love"||k==="special")&&allClear()&&!lsGet("bonKoiAll")){lsSet("bonKoiAll","1");$("endText").innerHTML+="<br><br>🎉 全員攻略おめでとう！ タイトルに「全員集合」ボタンが出たよ！"}
   $("sEnd").classList.add("show");
@@ -600,8 +681,8 @@ function script(){
       {label:"ちっちゃくてかわいい！",pts:1,res:R(
         [S("ち、ちっちゃいとは何事か！ 我輩は仲間内で最年長なのだぞ！",{fx:"shake"}),S("……かわいい、は、まあ、許す。")],
         [S("何だと!? 偉大なる語り部を、愛玩物のように扱うとは！",{fx:"shake"}),S("……されど、悪い気はせぬ。複雑な心境である。")])},
-      {label:"そのキャンディ、ちょうだい",pts:0,res:R(
-        [S("ボン！？ これは我輩のペロペロキャンディなのだぞ！",{fx:"shake"}),S("……ひとくちだけなら、考えてやらんでもない。しょボン…",{fx:"droop"})],
+      {label:"その柿、ちょうだい",pts:0,res:R(
+        [S("ボン！？ これは我輩の柿なのだぞ！",{fx:"shake"}),S("……ひとくちだけなら、考えてやらんでもない。しょボン…",{fx:"droop"})],
         [S("初対面で糖分を要求するとは、豪胆にもほどがある！",{fx:"shake"}),S("だが、その潔さは嫌いではない。……やらんがな！")])}
     ]},
 
@@ -650,7 +731,7 @@ function script(){
         [S("ほう……。その答え、我輩が百年かけて辿り着いたものと同じではないか！",{fx:"jump"}),S("お主、まさか先に原稿を読んだのでは？")])},
       {label:"すごく上手に描かれた絵のこと",pts:1,res:R(
         [S("技巧は大切である。されど、うまさとは入口にすぎぬ。",{fx:null}),S("本当に人を打つのは、下手でも描かずにいられなかった熱量なのだ！")],
-        [S("ふむ、一理ある。ゆえに我輩は、日々のペロペロキャンディ画を磨いておる。",{fx:null}),S("……いや、今のは聞かなかったことにせよ！")])},
+        [S("ふむ、一理ある。ゆえに我輩は、日々、柿の目利きを磨いておる。",{fx:null}),S("……いや、今のは聞かなかったことにせよ！")])},
       {label:"おなかがふくれるもの",pts:0,res:R(
         [S("腹の膨れる芸術……！",{fx:"shake"}),S("それは料理人の領分であろう！ 興味深くはあるが、今は違う！")],
         [S("沈黙もまた一つの表現である。されど、腹の虫まで芸術と呼ぶのは少々無理があろう！",{fx:"shake"})])}
@@ -662,14 +743,14 @@ function script(){
     N("雨があがり、空がオレンジ色に染まっていく。",{bg:"sunset"}),
     S("よく聞けい、{p}。ここなら誰にも聞かれぬな。……{p}よ、ひそひそ話は好きか？",{sprite:true,fx:null}),
     S("(ひそひそ)おこボンはな、辛いものが大好きなのだ。ラーメンに激辛ソースを丸ごとひと瓶かけておったぞ。"),
-    S("(ひそひそ)ひょえボンはな、ぜーんぶ怖いのだ。己の影にまで『あわわ』と怯えておった。"),
+    S("(ひそひそ)ひょえボンはな、ぜーんぶ怖いのだ。己の影にまで『ひょえっ』と怯えておった。"),
     S("実に興味深い観察対象であろう？ 我輩の趣味は、ボン観察なのだ！"),
     {t:"choice",opts:[
       {label:"もっと聞かせて！",pts:1,res:R(
         [S("うむうむ！ お主、話がわかるではないか！",{fx:"jump"}),S("では次はな、にこボンがポテトを……いや、これは次回のお楽しみにとっておこう。")],
         [S("なぜ誰も気づかぬのだ！ これほど面白い連中が、すぐそばにおるというのに！",{fx:"jump"}),S("お主は気づいた。それだけで、すでに同志である！")])},
       {label:"にじボンの好きなものは?",pts:2,res:R(
-        [S("我輩の？ ボン！？ そんなことを聞かれたのは初めてなのだ！",{fx:"jump"}),S("……雨あがりの空と、ペロペロキャンディ。それと、お主のようによく笑う奴、かもしれぬ。",{fx:"happy"})],
+        [S("我輩の？ ボン！？ そんなことを聞かれたのは初めてなのだ！",{fx:"jump"}),S("……雨あがりの空と、柿。それと、お主のようによく笑う奴、かもしれぬ。",{fx:"happy"})],
         [S("ほう、噂ではなく本人に尋ねるとは。実に筋の通った姿勢である。",{fx:null}),S("ならば答えよう。我輩は、誰かが驚いて笑う瞬間が好きなのだ！",{fx:"happy"})])},
       {label:"噂話はよくないよ",pts:0,res:R(
         [S("む……。",{fx:null}),S("正論である。ぐうの音も出ぬ。しょボン…",{fx:"droop"})],
@@ -715,7 +796,7 @@ function script(){
     N("ぐぅ〜。にじボンのお腹から、大きな音が響いた。"),
     S("……沈黙もまた一つの表現である。",{fx:null}),
     S("されど、我輩は失敗を恐れぬが、楽しみにしていた食事がなくなることには異議を唱えたい！",{fx:"shake"}),
-    Me("(キャンディはさっき転んだ時に、ぜんぶ泥に埋まったらしい)"),
+    Me("(柿はさっき転んだ時に、ぜんぶ泥に埋まったらしい)"),
     {t:"choice",opts:[
       {label:"自分のおやつを半分わけてあげる",pts:2,res:R(
         [S("なんと……！",{fx:"jump"}),S("飢えた者に分け与える。これは、どんな名画にも勝る行為であるぞ！ ボーン！",{fx:"happy"})],
@@ -743,8 +824,8 @@ function script(){
       {label:"これから好きになりたい人",pts:2,res:R(
         [S("ボ、ボボボン！？",{fx:"shake"}),S("す、す、好き……それは、つまり、その……！",{fx:"jump"})],
         [S("何だと!? なんと大胆な告白であるか！",{fx:"shake"}),S("待て、考えがまとまらぬ！ 我輩の脳内の書斎が大混乱である！",{fx:"jump"})])},
-      {label:"キャンディの人",pts:0,res:R(
-        [S("我輩の価値はキャンディだけか！？",{fx:"shake"}),S("……あとで、キャンディはあげるのだぞ。ぐすん。",{fx:"droop"})],
+      {label:"柿の人",pts:0,res:R(
+        [S("我輩の価値は柿だけか！？",{fx:"shake"}),S("……あとで、柿はあげるのだぞ。ぐすん。",{fx:"droop"})],
         [S("甘味に生き、甘味に死す……。それが我輩の人生であると申すか。",{fx:"droop"}),S("否定はできぬのが悔しい！")])}
     ]},
     S("……では、返事を聞かせてもらおうではないか。",{fx:null}),
@@ -851,7 +932,7 @@ function routeYellow(){
       O("山盛りを全部食べちゃう",0,[N("気づけば、ポテトの山は更地になっていた。"),s("…………あ。わたしの分……。",{fx:"droop"}),s("だ、大丈夫！ 友だちの笑顔が、わたしの主食だから！ ……おなかはすいたけど！",{fx:"happy"})])
     ),
 
-    N("午後。ふたりで町の図書館に入った。しーん。",{bg:"room"}),
+    N("午後。ふたりで町のこころ文庫に入った。しーん。",{bg:"room"}),
     s("……",{fx:null}),
     s("…………",{fx:"shake"}),
     s("だめっ、静かすぎて耳がかゆい！ しーんって音が聞こえるよう！",{fx:"shake"}),
@@ -898,19 +979,19 @@ function routeYellow(){
 function routeBlue(){
   return [
     N("いろどり町の物陰に、青い髪の子が、ぷるぷる震えながら隠れていた。",{bg:"clear",sprite:true,fx:null}),
-    s("あわわ……だれ？ ボン、なにもしてないよ……！ あっち行って……あ、でも行かないで……！"),
+    s("ひょえっ……だれ？ ボン、なにもしてないよ……！ あっち行って……あ、でも行かないで……！"),
     s("そこの影も、こわい。ボンの影も、こわい。ぜんぶ、こわい……。",{fx:"shake"}),
     Me("{p}です。"),
     s("{p}……。……やさしそうな、名前。ボンは、ひょえボン。",{fx:null}),
     C(
       O("そっと頭をなでる",2,[s("……あ。",{fx:null}),s("……あったかい。ボンね、なでられると、ふにゃってなるの。",{fx:"happy"})]),
-      O("元気に大声で挨拶する",0,[s("ぎゃーっ！ ボン!? あわわわわ！",{fx:"shake"}),s("こ、声が大きいのは、こわいよう……！",{fx:"droop"})]),
+      O("元気に大声で挨拶する",0,[s("ぎゃーっ！ ボン!? ひょえええっ！",{fx:"shake"}),s("こ、声が大きいのは、こわいよう……！",{fx:"droop"})]),
       O("となりに黙って座る",1,[s("……いっしょに、いてくれるの？",{fx:null}),s("……なんにもしないのに、安心する。ふしぎ。",{fx:"happy"})])
     ),
 
     N("お昼。ひょえボンが、大事そうにおにぎりを取り出した。",{bg:"clear"}),
     s("これ、ボンの大すきなおにぎり。……でも、のりの穴が、こっち見てる気がする……。",{fx:"shake"}),
-    s("あわわ……。のり、ぜんぶ目に見える……！",{fx:"shake"}),
+    s("ひょえ……。のり、ぜんぶ目に見える……！",{fx:"shake"}),
     C(
       O("「おいしいよ」と先に食べてみせる",2,[N("{p}がぱくりとかじってみせた。"),s("……！ たべても、だいじょうぶ……！",{fx:"happy"}),s("じゃあ、ボンも……はむっ。ボーン！ おいしい……！",{fx:"jump"})]),
       O("のりをはがしてあげる",1,[s("のり、はがすの！？ ……それは、それで、かわいそう……。",{fx:"droop"}),s("……でも、ありがと。ボン、がんばって食べる。")]),
@@ -922,40 +1003,70 @@ function routeBlue(){
     s("{p}の影も、ボンの影を見てる気がする……。",{fx:null}),
     C(
       O("手をつないで歩く",2,[s("……手、つないでも、いいの？",{fx:null}),s("……影がふたつ、くっついた。これなら、こわくない。",{fx:"happy"})]),
-      O("影ふみをして遊ぼう",1,[s("影ふみ……？ あわわ、影、ふむの、かわいそう……。",{fx:"shake"}),N("ふたりは、お互いの影をいたわり合う影ふみを発明した。誰も勝てない遊びである。")]),
+      O("影ふみをして遊ぼう",1,[s("影ふみ……？ ひょえ、影、ふむの、かわいそう……。",{fx:"shake"}),N("ふたりは、お互いの影をいたわり合う影ふみを発明した。誰も勝てない遊びである。")]),
       O("影なんて怖くないよ、と笑う",0,[s("それは、{p}が、つよいからだよう……。",{fx:"droop"}),s("ボンも、つよくなりたい……。")])
     ),
+    N("ふと気づくと、ひょえボンの目が、うるうるしていた。"),
+    N("なにも言わずに、{p}の顔を、じっと見つめている。ことばは出るのに、言いたいことが、うまく言えないみたいだ。",{fx:"droop"}),
+    s("……あのね。……ううん、なんでも、ない……。",{fx:null}),
+    C(
+      O("目を合わせて、ゆっくりうなずく",2,[N("{p}がうなずくと、ひょえボンの肩から、すこしだけ力がぬけた。"),s("……わかって、くれた？ ……えへへ。",{fx:"happy"})]),
+      O("なにも言わず、となりを歩く",1,[N("ひょえボンは、{p}の袖のはしを、そっとつまんだ。"),s("……ここ、つかまってても、いい？",{fx:null})]),
+      O("「どうしたの、はっきり言って」とうながす",0,[N("ひょえボンの目に、みるみるなみだがたまっていく。"),s("……うう。ボン、うまく、言えなくて……。",{fx:"droop"})])
+    ),
 
-    N("夜。ひょえボンの家に向かう道は、真っ暗だった。",{bg:"night"}),
-    s("あわわ……。暗い……。なにか、いる気がする……。",{fx:"shake"}),
+    N("夜。みんなで暮らす大きな家に帰る道は、真っ暗だった。",{bg:"night"}),
+    s("ひょえ……。暗い……。なにか、いる気がする……。",{fx:"shake"}),
     N("ガサガサッ。草むらが鳴った。"),
     s("ぎゃーっ！！",{fx:"shake"}),
     N("出てきたのは、野良のキノコだった。"),
     C(
       O("だいじょうぶ、とぎゅっと肩を抱く",2,[s("……ぎゅっ、てされると、こわいの、ちっちゃくなる。",{fx:"happy"}),s("{p}は、ボンの、お守りみたい。")]),
       O("お化けなんていないよ、と言う",1,[s("いないって言われるほうが、こわい……。",{fx:"shake"}),s("いるかもしれないから、いっしょにいてね……。")]),
-      O("実は怖い話をして盛り上げる",0,[N("{p}は、とっておきの怖い話を始めた。"),s("あわわわわわわわ……！",{fx:"shake"}),s("やめて、やめてよう……！ 朝まで眠れなくなる……！",{fx:"droop"})])
+      O("実は怖い話をして盛り上げる",0,[N("{p}は、とっておきの怖い話を始めた。"),s("ひょえええええ……！",{fx:"shake"}),s("やめて、やめてよう……！ 朝まで眠れなくなる……！",{fx:"droop"})])
+    ),
+    N("キノコが去ったあとも、ひょえボンは、{p}の服をぎゅっとにぎったまま、はなれなかった。"),
+    N("言いたいことがあふれて、口がぱくぱく動く。でも、ことばになる前に、目がうるうるしてしまう。",{fx:"droop"}),
+    s("ボン……？ ……ボンね、ええと……。……うう、ちがう、ええと……。",{fx:null}),
+    N("ふだんより、ずっと幼い顔だった。ことばのかわりに、{p}をじっと見つめて、伝えようとしている。"),
+    C(
+      O("手をにぎって、ことばが出るまで待つ",2,[N("{p}は、あわてず、ひょえボンの手をにぎって待った。"),s("……ふにゃ。……あったかい。",{fx:"happy"})]),
+      O("すこしだけ、ゆっくり歩く",1,[N("歩く速さをおとすと、ひょえボンの足音が、とことこと追いついてきた。"),s("……ありがと。",{fx:null})]),
+      O("「ほら、しっかりして」と手をひく",0,[N("ひょえボンは、びくっとして、立ちどまってしまった。"),s("……ボン、がんばってるのに……。",{fx:"droop"})])
     ),
 
     N("真夜中。ごろごろ、ドーン！ 突然、空が光って雷が鳴った。",{bg:"rain"}),
-    s("ぴゃーっ！！ あわわわわわ！",{fx:"shake",pose:2}),
+    s("ぴゃーっ！！ ひょえええっ！",{fx:"shake",pose:2}),
     N("ひょえボンは、その場にうずくまって動かなくなってしまった。"),
     C(
       O("となりでぎゅっと抱きしめる",2,[s("……ぐすっ。ごろごろ、まだこわいけど……",{pose:1}),s("{p}の心臓の音、聞こえる。……とくん、とくん、って。これなら、安心。",{fx:"happy"})]),
       O("耳をふさいであげる",1,[s("あ……。音が、ちいさくなった。",{fx:null}),s("やさしいなあ、{p}は。……ありがと。")]),
       O("一緒になって悲鳴をあげる",0,[N("{p}も、一緒になって叫んだ。"),s("{p}までこわがったら、ボン、どうしたらいいの！？",{fx:"shake"}),s("……でも、ふたりで叫ぶと、ちょっとだけ楽しいかも。ぷっ。",{fx:"happy"})])
     ),
+    N("ごろごろ……。また、遠くで雷が鳴った。",{bg:"rain",fx:"shake"}),
+    N("ひょえボンは、{p}にぴったりとくっついて、はなれない。ことばは、ほとんど出てこない。うるうるした目で、じっと{p}を見つめている。",{fx:"droop"}),
+    s("ボン……。……ぼん……。",{fx:null,pose:1}),
+    N("ひょえボンは、安心できる場所をさがすように、{p}にくっついてくる。ほやほや返りだ。いつものこわがりとは、ちがう。"),
+    N("ことばでは、なにも言えない。それでも、顔いっぱいで、{p}に伝えようとしていた。"),
+    C(
+      Object.assign(O("そのまま、ぴったりくっついて、そばにいる",2,[N("{p}は、なにも言わずに、ひょえボンのとなりで、じっと待った。"),s("……ボン……。……ぼん……。",{fx:"happy"}),N("ひょえボンの呼吸が、ゆっくり、ゆっくり、おちついていった。")]),{flag:"H"}),
+      Object.assign(O("背中を、とんとん、とやさしくたたく",2,[N("とん、とん。{p}の手が、ゆっくりリズムをきざむ。"),s("……ぼん……。……えへへ。",{fx:"happy"}),N("ひょえボンのまぶたが、とろんと重くなっていく。")]),{flag:"H"}),
+      O("「もう大きいんだから」と、ひとりで立たせる",0,[N("ひょえボンは、きょとんとして、それから、目にいっぱいなみだをためた。"),s("……ボン……。……う、うぇ……。",{fx:"droop"})])
+    ),
+    N("しばらくして、ひょえボンの表情が、すこしずつ、いつものひょえボンにもどってきた。"),
+    s("……あ。ボン、いま……へんだった？ ……ごめんね、{p}。",{fx:"droop"}),
+    s("でも、ありがと。……そばに、いてくれて。",{fx:null}),
 
     N("夜明け前。雨はあがって、空が少しずつ明るくなってきた。",{bg:"clear"}),
     s("{p}……。ボンね、ぜんぶこわいけど、{p}といっしょのときだけ、ちょっとだけ平気なんだ。",{fx:null,sprite:true}),
     s("あのね。ボン、ね。……{p}のこと、すき、かもしれない。"),
-    s("……あわわ。いま、言っちゃった……。",{fx:"shake"}),
+    s("……ひょえ。いま、言っちゃった……。",{fx:"shake"}),
     C(
       O("{ぼく|わたし}も、ひょえボンが好きだよ",2,[s("ほんとう……？ ボンのこと、こわくない……？",{fx:null}),s("……うれしい。うれしいのに、胸がどきどきして、こわい。……これは、いいどきどきだ。",{fx:"happy"})]),
       O("ずっとそばにいるよ",2,[s("ずっと……？ ずっと、って、どのくらい？",{fx:null}),s("……雨がやむまでより、ずーっと長い？ ……じゃあ、安心。",{fx:"happy"})]),
       O("大丈夫、なにも怖くないよ",0,[s("……それは、うそだよう。",{fx:"droop"}),s("{p}のこと、こわくはないけど……ぜんぶ、ちゃんと聞いてほしかった。")])
     ),
-    s("……あわわ。返事、聞こえたよ。",{fx:null}),
+    s("……あ。返事、聞こえたよ。",{fx:null}),
     END
   ];
 }
@@ -1176,9 +1287,9 @@ var ENDS={
   sad:{title:"🍂 ひとりぼっちエンド 🍂",text:"にこボンは、ちょっとだけ元気をなくして、笑顔の端っこを下げた。\n「……だいじょうぶ！ 友だちは、まだまだいっぱいいるもん！」\n手を振って去っていく背中は、少しだけ小さく見えた。\n\n(次は、もっといっぱい話してあげよう)"}
  },
  blue:{
-  love:{title:"💙 ぎゅっとエンド 💙",text:"「ボンね、ぜんぶこわいけど、{p}がそばにいる時だけは、ちょっとだけ平気なんだ。」\nひょえボンは、{p}の腕にそっとしがみついた。\n「あわわ……でも、この『すき』は、こわくない。いちばん、あったかい。」\n「{p}は、ボンの……{かっこいい|やさしい}、ヒーローだよ。」\n朝日がのぼって、ふたりの影が、ぴたりと重なった。\n\n――ボーン！！"},
-  friend:{title:"🍙 おにぎりエンド 🍙",text:"「{p}は、ボンの、いちばんのお友だち。ほんとだよ。」\nひょえボンは、おにぎりを半分に割って、{p}に差し出した。\n「いっしょに食べると、のりの目も、こわくないんだ。」\n\n――「あわわ……でも、また明日も、いっしょにいてね。」"},
-  sad:{title:"🌧 あわわエンド 🌧",text:"ひょえボンは、毛布にくるまって、家から出てこなくなってしまった。\n「あわわ……こわかった……。ぜんぶ、こわかった……しょボン……。」\nドアの前には、{p}があげたおにぎりが、ひとつだけ置かれている。\n\n(次はもっとやさしく、そばにいてあげよう)"}
+  love:{title:"💙 ぎゅっとエンド 💙",text:"「ボンね、ぜんぶこわいけど、{p}がそばにいる時だけは、ちょっとだけ平気なんだ。」\nひょえボンは、{p}の腕にそっとしがみついた。\n「ひょえ……でも、この『すき』は、こわくない。いちばん、あったかい。」\n「{p}は、ボンの……{かっこいい|やさしい}、ヒーローだよ。」\nこわい夜に、ほやほやみたいに甘えんぼうになる日があっても、{p}はそのたびに、だまってそばにいてくれる。\n朝日がのぼって、ふたりの影が、ぴたりと重なった。\n\n――ボーン！！"},
+  friend:{title:"🍙 おにぎりエンド 🍙",text:"「{p}は、ボンの、いちばんのお友だち。ほんとだよ。」\nひょえボンは、おにぎりを半分に割って、{p}に差し出した。\n「いっしょに食べると、のりの目も、こわくないんだ。」\n「ボンがふにゃってなっちゃう日も、{p}は、笑って待っててくれたよね。」\n\n――「ひょえ……でも、また明日も、いっしょにいてね。」"},
+  sad:{title:"🌧 しょボンエンド 🌧",text:"ひょえボンは、毛布にくるまって、部屋から出てこなくなってしまった。\n「ひょえ……こわかった……。ぜんぶ、こわかった……しょボン……。」\nあの夜の、うるうるした目で見つめてきた顔が、{p}の頭からはなれない。\nドアの前には、{p}があげたおにぎりが、ひとつだけ置かれている。\n\n(次はもっとやさしく、そばにいてあげよう)"}
  },
  green:{
   love:{title:"🍙 おそろいのお赤飯エンド 🍙",text:"「{p}しゃん〜。うち、お赤飯を炊いたんだよ〜。……記念日に、いっしょに食べたくて〜。」\nもぐボンは、湯気のたつお赤飯を、ふたつのお茶碗に盛りつけた。\n「これからも、毎日おなかいっぱいにしてあげるね〜。だから、{p}しゃんも、うちのそばで、ずっと食べてね〜。」\n「{p}しゃんが{旦那さん|おくさん}だったら、毎日のごはんも、きっと百倍おいしいんだよ〜。」\n\n――ボーン！！ お赤飯のいい香りが、夜空まで届いた。"},
@@ -1261,13 +1372,13 @@ blue:function(){return {
   flags:[[1,0,"A"],[4,0,"B"]],
   br:{
     2:[].concat(
-      GC("A",[s("あ、あのね。さっきのおにぎり……ボン、ちゃんと食べられた。",{fx:null}),s("{p}が、先に食べてくれたから。こわくなかったんだ。",{fx:"happy"}),s("だから、こんどは、ボンが、{p}にあげる。……あわわ、受け取って、くれる？")]),
-      GC("!A",[s("あ、あわわ……さっきは、おにぎり、食べそびれちゃった……。",{fx:null})])),
+      GC("A",[s("あ、あのね。さっきのおにぎり……ボン、ちゃんと食べられた。",{fx:null}),s("{p}が、先に食べてくれたから。こわくなかったんだ。",{fx:"happy"}),s("だから、こんどは、ボンが、{p}にあげる。……あの、受け取って、くれる？")]),
+      GC("!A",[s("あ……さっきは、おにぎり、食べそびれちゃった……。",{fx:null})])),
     5:[].concat(
       GC("B",[s("あのね。雷のとき、ぎゅってしてくれたの、ボン、ずっと忘れない。",{fx:null}),s("……こわいのが、ぜんぶ、あったかいに変わったんだ。",{fx:"happy"}),N("ひょえボンの青い髪に、朝日がきらきらと反射した。")]),
-      GC("!B",[s("……あわわ。でも、きっと、こわくない日が、くるよね。",{fx:null})]))
+      GC("!B",[s("……あ。でも、きっと、こわくない日が、くるよね。",{fx:null})]))
   },
-  leave:[s("あわわ……あわわわわ……！",{fx:"shake"}),s("もう、こわい……！ おうち、帰る……！",{fx:"droop"}),N("ひょえボンは、毛布をかぶったまま、ぴゅーっと走り去っていった。"),N("あとには、ぷるぷると揺れる茂みだけが残った。")]
+  leave:[s("ひょえ……ひょえええ……！",{fx:"shake"}),s("もう、こわい……！ おうち、帰る……！",{fx:"droop"}),N("ひょえボンは、毛布をかぶったまま、ぴゅーっと走り去っていった。"),N("あとには、ぷるぷると揺れる茂みだけが残った。")]
 }},
 
 /* ---------------- もぐボン ★2 (3択) ---------------- */
@@ -1353,7 +1464,7 @@ rainbow:function(){return {
        O("傘をさして、自分だけ入る",-1,[S("…………。",{fx:"droop"}),S("それは、あまりに薄情ではないか……。我輩、しばらく口をきかぬぞ！",{fx:"shake"})])],
     3:[O("物語を、いっしょに書こうよ",2,[S("な……なんと！？",{fx:"jump"}),S("共著、ということか！ 我輩、いまだかつて、誰かと原稿を分け合ったことがなくてな……！",{fx:"jump"}),S("……よかろう。ただし、締め切りは厳守である！",{fx:"happy"})]),
        O("芸術って、むずかしくてよくわからない",0,[S("わからぬ、か……。",{fx:null}),S("わからぬものを、わからぬと言えるのは、勇気である。……だが、少し寂しいぞ。",{fx:"droop"})]),
-       O("芸術より、デザートが好きかな",-1,[S("デ、デザート……！？",{fx:"shake"}),S("我輩のペロペロキャンディ論より、デザートが上であると申すか！ 聞き捨てならぬ！",{fx:"shake"})])],
+       O("芸術より、デザートが好きかな",-1,[S("デ、デザート……！？",{fx:"shake"}),S("我輩の柿論より、デザートが上であると申すか！ 聞き捨てならぬ！",{fx:"shake"})])],
     4:[O("{ぼく|わたし}のひみつも、教えるね",2,[S("ひ、ひみつ、だと！？",{fx:"jump"}),S("交換条件か！ よかろう、我輩の耳を貸そう。ひそひそ話は、両者が出し合ってこそ成立するのだ！",{fx:"happy"})]),
        O("そろそろ帰ろうか",0,[S("む……。もう、そんな時刻か。",{fx:null}),S("ひそひそ話は、いつも、いいところで終わるものである。しょボン…",{fx:"droop"})]),
        O("その噂、{ぼく|わたし}はおこボンから聞いたよ",-1,[S("お、おこボンから、だと……！？",{fx:"shake"}),S("我輩の情報網を、すでに突破されておったとは！ ……いや、それよりも、なぜお主が、おこボンと親しいのだ！",{fx:"shake"})])],
@@ -1363,7 +1474,7 @@ rainbow:function(){return {
     6:[O("転んだ姿を、スケッチする",2,[S("ス、スケッチ……！？",{fx:"shake"}),S("我輩の失態を、紙に残すというのか！ ……く、いや、芸術とは、時に残酷であるな……！",{fx:"droop"}),S("……ちゃんと、美しく描くのだぞ。",{fx:"happy"})]),
        O("「いまの、録画しておけばよかった」と言う",-1,[S("ろ、録画！？ 記録して、あとで見返すつもりか！",{fx:"shake"}),S("断じて許さぬ！ 今すぐ、頭の中から消去せよ！ 命令である！",{fx:"shake"})]),
        O("転んだ瞬間の効果音をまねる",0,[S("ずでーん、と……。……やめよ。やめよと言っておる。",{fx:"droop"}),S("……なぜそんなに、似ておるのだ。腹立たしい。",{fx:"shake"})])],
-    7:[O("キャンディを、一緒にさがす",1,[S("さがす、のか……？ 泥の中を……？",{fx:null}),S("……よかろう。我輩のために、泥に手を入れてくれるとは。お主の友情、受け取った！",{fx:"happy"})]),
+    7:[O("柿を、一緒にさがす",1,[S("さがす、のか……？ 泥の中を……？",{fx:null}),S("……よかろう。我輩のために、泥に手を入れてくれるとは。お主の友情、受け取った！",{fx:"happy"})]),
        O("「ぐぅ〜」の音を、褒める",0,[S("褒められても、うれしくないぞ！",{fx:"shake"}),S("……だが、あのような見事な音を出せる者は、町でも我輩だけであろうな！ ……いや、やはり恥ずかしい！",{fx:"droop"})]),
        O("「おなかすいたの？」と大声でみんなに聞く",-1,[S("やめよ！！ 町中に響き渡るではないか！！",{fx:"shake"}),S("……しょボン。もう、お主とは目を合わせられぬ……！",{fx:"droop"})])],
     8:[O("今日がいちばん、楽しい一日だった",2,[S("ボーン……！",{fx:"jump"}),S("そ、そうか。それは、我輩にとっても、最高の一日であったぞ！ ……これは、永久保存の頁である！",{fx:"happy"})]),
@@ -1388,8 +1499,8 @@ ENDS.red.leave={title:"🚪 ぷいっと帰宅エンド 🚪",text:"「もう知
 ENDS.red.special={title:"🍙 朝六時のおにぎりエンド 🍙",text:"次の日の朝六時。町の真ん中に、おこボンが立っていた。\n手には、二人分のおにぎり。\n「……べ、別に、あんたのために作ったんじゃないんだからね。作りすぎたのよ。毎日」\n「勝ち負けなんて、もう、どうでもいいの。……ただ、朝は、あんたと食べたいだけ」\n\n真っ赤な耳で、おこボンは、そっぽを向いた。\n\n――ボーン！！ 町中に、朝のおにぎりの香りが広がった。"};
 ENDS.yellow.leave={title:"🌥 くもりぞらエンド 🌥",text:"にこボンは、いつもの笑顔を、そっとしまった。\n「ううん、だいじょうぶ。……ちょっとだけ、ひとりになるね」\nポテトの香りも、鼻歌も、今日は遠くへ行ってしまった。\n\n(笑顔の人にも、泣きたい日はある。次は、もっとそばにいてあげよう)"};
 ENDS.yellow.special={title:"🎆 ポテトパーティエンド 🎆",text:"にこボンが、広場の真ん中で、大きな声で叫んだ。\n「みんなー！ ポテトパーティ、はじめるよーっ！」\nおこボンも、ひょえボンも、もぐボンも、ねむボンも、てれボンも、にじボンも集まってきた。\n「{p}ちゃんのおかげで、みんなが笑ってるよ！ 今日、わたし、世界でいちばん幸せ！」\n\n――ボーン！！ 町中が、ポテトと笑い声でいっぱいになった。"};
-ENDS.blue.leave={title:"🛏 ひきこもりエンド 🛏",text:"ひょえボンは、毛布にくるまって、ぴくりとも動かなくなってしまった。\n「あわわ……もう、こわい……こわい……」\nドアの前に置かれたおにぎりも、今日は受け取ってもらえなかった。\n\n(ゆっくり、ゆっくり。次は、そっと近づいてあげよう)"};
-ENDS.blue.special={title:"🌅 あさやけエンド 🌅",text:"夜明けの空が、ゆっくりとオレンジ色に染まっていく。\n「ボンね、きょう、はじめて、朝がこわくなかった」\nひょえボンは、{p}の手をぎゅっと握って、まっすぐに前を見た。\n「雷も、お化けも、まだこわいけど……{p}がいる朝は、すごくきれいなんだ」\n\n――ボーン！！ 青い髪が、朝日にきらきらと輝いた。"};
+ENDS.blue.leave={title:"🛏 ひきこもりエンド 🛏",text:"ひょえボンは、毛布にくるまって、ぴくりとも動かなくなってしまった。\n「ひょえ……もう、こわい……こわい……」\n毛布の中から、小さく「ボン……」と声がした。\nドアの前に置かれたおにぎりも、今日は受け取ってもらえなかった。\n\n(ゆっくり、ゆっくり。次は、そっと近づいてあげよう)"};
+ENDS.blue.special={title:"🌅 あさやけエンド 🌅",text:"夜明けの空が、ゆっくりとオレンジ色に染まっていく。\n「ボンね、きょう、はじめて、朝がこわくなかった」\nひょえボンは、{p}の手をぎゅっと握って、まっすぐに前を見た。\n「雷も、お化けも、まだこわいけど……{p}がいる朝は、すごくきれいなんだ」\n「……ボンが、ふにゃってなっちゃった夜も、ずっとそばにいてくれたもんね。ありがとう」\n\n――ボーン！！ 青い髪が、朝日にきらきらと輝いた。"};
 ENDS.green.leave={title:"🍽 ほんじつ閉店エンド 🍽",text:"もぐボンの小屋のドアに、貼り紙がされていた。\n『本日、閉店。味わってくれる人が、来るまで』\n鍋の湯気も消えて、畑の風だけが、さびしく吹いている。\n\n(次は、ひと口ひと口、ちゃんと味わってあげよう)"};
 ENDS.green.special={title:"🍱 ふたりのお弁当エンド 🍱",text:"朝。もぐボンが、ふたつのお弁当箱を抱えて走ってきた。\n「{p}しゃん〜、聞いて〜！ お弁当、作ったんだよ〜！ ふたつ〜！ おそろいなんだよ〜！」\nふたをあけると、ふたつの中身は、そっくり同じ。\n「毎日、これ作るからね〜。……だから、毎日、いっしょに食べてね〜？」\n\n――ボーン！！ お弁当の卵焼きが、朝日にきらりと光った。"};
 ENDS.purple.leave={title:"🛌 おうちでおやすみエンド 🛌",text:"ねむボンは、枕をぎゅっと抱えて、おうちに帰っていった。\n「……zzz。……もう、ねる」\nあとには、あたたかさを失ったクッションが、ぽつんと残された。\n\n(眠りをじゃましない、やさしさもある。次は、そっと見守ってあげよう)"};
@@ -1409,8 +1520,8 @@ yellow:[
 ["sunset","にこボンが、屋台のポテトを両手いっぱいに抱えて走ってきた。","{p}ー！ 大盛りサービスしてもらっちゃった！ いっしょに食べよっ！",[["「ボーン！ いただきます」",2,"ボーン！ おいしいよねっ！ 揚げたては世界を救うんだよ！","(夕焼けの下、ポテトの山があっという間に消えていった)"],["「ケチャップ派？ 塩派？」",1,"どっちも！ ……って言いたいけど、まよう〜！","ふたつの味をわけっこしよう！"],["「いま食欲ない」",0,"えーっ！？ ……じゃあ、取っておくね。いつでもあげるからね！","(ポテトの山が、ちょっとだけ小さくなった)"]]],
 ["night","夜、にこボンが「ダンスの特訓に付き合って！」とやってきた。","ステップがなかなか決まらなくて……{p}、手をとって一緒にやってくれる？",[["手をとって一緒に踊る",2,"わっ、わっ！ ……できた！ できたよ{p}！","(ふたりのステップが、ぴたりと揃った夜だった)"],["動画を撮ってあげる",1,"おお、プロっぽい！ 後で見返して反省会しよっ！","映ってるわたし、思ったよりうまい！"],["「寝よう、もう遅いよ」",0,"えーっ、もうちょっとだけ〜！ ……でも、そうだね。","明日がんばる！ ……ちょっとだけしょボン。"]]]],
 blue:[
-["clear","ひょえボンが、道ばたで固まっていた。足もとを、小さなアリが歩いている。","あわわ……アリさん、ボンより小さいのに、まっすぐ歩いてる……すごい……。",[["「ボンも、すごいよ」",2,"……ほんと？ ボン、すごい……？","……えへへ。あったかい。"],["「踏まないようにね」",1,"うん……！ ボン、そーっと歩くね。","アリさんに、道をゆずる……。"],["「アリなんて小さいよ」",0,"ひょえっ！ そんなこと言ったら、アリさんがこわがっちゃう……！","ボン、悲しい……。"]]],
-["sunset","ひょえボンが、ぬいぐるみを抱えて走ってきた。耳が片方、取れかけている。","あわわ……ぬいぐるみの耳が……！ どうしよう……どうしよう……！",[["針と糸でなおしてあげる",2,"……すごい。魔法みたい……。","ぬいぐるみ、もう痛くないって。ありがとう。"],["「いっしょに病院に行こう」",1,"ぬいぐるみ病院……あるの？ いっしょに探して……。","……ふたりなら、行ける気がする。"],["「新しいの買おうか」",0,"……やだ。この子がいい……。","ひどいよう。……しょボン……。"]]],
+["clear","ひょえボンが、道ばたで固まっていた。足もとを、小さなアリが歩いている。","ひょえ……アリさん、ボンより小さいのに、まっすぐ歩いてる……すごい……。",[["「ボンも、すごいよ」",2,"……ほんと？ ボン、すごい……？","……えへへ。あったかい。"],["「踏まないようにね」",1,"うん……！ ボン、そーっと歩くね。","アリさんに、道をゆずる……。"],["「アリなんて小さいよ」",0,"ひょえっ！ そんなこと言ったら、アリさんがこわがっちゃう……！","ボン、悲しい……。"]]],
+["sunset","ひょえボンが、ぬいぐるみを抱えて走ってきた。耳が片方、取れかけている。","ひょえ……ぬいぐるみの耳が……！ どうしよう……どうしよう……！",[["針と糸でなおしてあげる",2,"……すごい。魔法みたい……。","ぬいぐるみ、もう痛くないって。ありがとう。"],["「いっしょに病院に行こう」",1,"ぬいぐるみ病院……あるの？ いっしょに探して……。","……ふたりなら、行ける気がする。"],["「新しいの買おうか」",0,"……やだ。この子がいい……。","ひどいよう。……しょボン……。"]]],
 ["night","夜、ひょえボンが毛布をかぶったまま、玄関で立ち尽くしている。","星がきれいだって、聞いたの。……でも、外、暗くて、こわくて……。",[["手をつないで外に出る",2,"……あっ。……星が、いっぱい。","こわいの、ぜんぶ、星に変わっちゃった……。"],["窓を開けて星を見る",1,"……窓の中からなら、こわくない。ありがとう。","あ、流れ星……！"],["「こわがりすぎだよ」",0,"……ごめんなさい……。","(毛布が、さらに小さくなった)"]]]],
 green:[
 ["clear","もぐボンが畑で、でっかいカブを抱えて立っていた。","{p}〜、見て〜。こんなに大きなカブ、はじめて抜けたんだよ〜。",[["一緒に引っ張る",2,"うんとこしょ〜、どっこいしょ〜！ ……抜けた〜！","ボーン！ ごほうびに、いっぱい食べようね〜。"],["「大きいね！」",1,"でしょ〜。うち、がんばったんだよ〜。","(カブを抱えたまま、うれしそうに揺れている)"],["「煮物にしようか」",2,"いいね〜！ うち、お出汁は得意なんだ〜。","(その夜、畑の横に湯気が立ちのぼった)"]]],
@@ -1426,7 +1537,7 @@ pink:[
 ["night","夜道で、てれボンがランプの明かりを見つめて、ぽつりと言った。","月が、きれいですね……。あ、あの、詩の話で……。",[["「ほんとにきれいだね」",2,"……はい。……{p}さんと、見られて、よかった……。","(ほんのり赤い顔が、街灯に照らされた)"],["「どういう意味？」",1,"い、意味、ですか……！？ ……その……秘密、です……。","……いつか、きっと……。"],["「帰ろう」",0,"あ……はい……。","(うつむいて、小さく歩き出した)"]]]],
 rainbow:[
 ["clear","朝。にじボンが町の広場の真ん中で、堂々と腕組みして立っていた。","よく聞けい！ 本日は、我輩が世界の主役を務める日である！ ……と、昨日の我輩が言っておった。",[["「主役はお主だ！」",2,"うむ！ 分かっておるではないか、{p}！","わっはっは！ 褒めて遣わす！ ……もっと言ってもよいのだぞ？"],["「今日は一緒に主役だ」",2,"ほう……。我輩と主役の座を分け合うとな。","……悪くない。むしろ心地よい、のである。"],["「昨日の話でしょ」",0,"ぐっ……。痛いところを突くではないか。","……しょボン。我輩、明日からは本気を出す所存である。"]]],
-["sunset","夕暮れ。にじボンが、虹色のペロペロキャンディを見つめて沈黙している。","……なあ、お主よ。甘味とは、人生の何であると思う？",[["「ご褒美だと思う」",2,"うむ！ 見事な答えである！","ご褒美の味は、誰かと分け合うと倍になるのだぞ。"],["「ぜんぶ食べればいいよ」",1,"ボーン！ ……いや、これは我輩の流儀に反する。半分、いかがか？","うむ、分け合うとは、尊い。"],["「虫歯になるよ」",0,"なっ……！ 現実的なことを言うでない！","……しょボン。毎晩歯は磨いておる。"]]],
+["sunset","夕暮れ。にじボンが、つやつやの柿を見つめて沈黙している。","……なあ、お主よ。甘味とは、人生の何であると思う？",[["「ご褒美だと思う」",2,"うむ！ 見事な答えである！","ご褒美の味は、誰かと分け合うと倍になるのだぞ。"],["「ぜんぶ食べればいいよ」",1,"ボーン！ ……いや、これは我輩の流儀に反する。半分、いかがか？","うむ、分け合うとは、尊い。"],["「虫歯になるよ」",0,"なっ……！ 現実的なことを言うでない！","……しょボン。毎晩歯は磨いておる。"]]],
 ["night","夜。にじボンが原稿用紙の前で、ペンを握ったまま動かない。","……筆が進まぬ。我輩にも、そういう夜はあるのである。",[["隣でお茶を淹れる",2,"……かたじけない。……温かいな。","うむ。……不思議と、筆が動きそうである。"],["「一緒に考えよう」",2,"ほう……。では、一行目から付き合ってもらおうか！","じゃじゃーん！ ……よし、書けた。お主のおかげである。"],["「寝たほうがいいよ」",1,"むう……一理ある。","……明日の我輩が、きっと続きを書くのである。"]]]]
 };
 function eventBlock(c,k){
@@ -1442,22 +1553,94 @@ red:{by:"にこボン",bg:"clear",intro:"校門の前。にこボンが、勢い
  o:[["「おこボンと先約があるんだ」",2,"……っ！ ふ、ふん。覚えてたなら、早く言いなさいよ。","(おこボンの耳が、ほんのり赤い)"],["「みんなで遊ぼう」",1,"……しょうがないわね。今日だけよ。","アタシだって、分けてあげるくらいできるんだから。"],["「にこボンと行こうかな」",0,"……どうぞご勝手に！ 知らないからっ！","(ぷいっと背を向けた肩が、小さく震えていた)"]]},
 yellow:{by:"おこボン",bg:"sunset",intro:"夕方の広場。おこボンが、腕を組んでじっとこちらを睨んでいる。",r:"……あんた、最近にこボンと仲いいじゃない。べ、別に気にしてないけど。",c:"えっ、えっ！ おこちゃん、やきもち〜？ そっか、じゃあ三人でポテト食べよっ！",
  o:[["「おこボンも大事な友だちだよ」",2,"……っ！ ふんっ。……ありがと。","わたしたち、三人でひとつのポテトだねっ！"],["「ちょっと、ケンカしないで」",1,"ケンカじゃないよ！ ちょっとじゃれてるだけ〜。","……まあ、そうとも言うわね。"],["「どっちも勝手にして」",0,"えーっ！ そんなぁ……ボン!?","……しょボン……。"]]},
-blue:{by:"もぐボン",bg:"clear",intro:"道の途中。もぐボンが、おにぎりを抱えて{p}の前に立ちふさがった。",r:"{p}〜、うちと一緒に、おにぎり食べよ〜。ひょえは、あとで〜。",c:"あわわ……もぐ、大きい……。ボン、{p}と、約束してたのに……。",
+blue:{by:"もぐボン",bg:"clear",intro:"道の途中。もぐボンが、おにぎりを抱えて{p}の前に立ちふさがった。",r:"{p}〜、うちと一緒に、おにぎり食べよ〜。ひょえは、あとで〜。",c:"ひょえ……もぐ、大きい……。ボン、{p}と、約束してたのに……。",
  o:[["「ひょえボンが先約だよ」",2,"……ほんと？ ボン、うれしい……！","ありがとう……。ボン、もうこわくない。"],["「三人で食べよう」",1,"……三人……？ ……それなら、こわくない……かな。","おにぎり、分けるの……？ ボン、がんばる。"],["「もぐボンと行ってくるね」",0,"……あ。……そう、なんだ……。","ひょえ……。ボン、ひとりでもだいじょうぶ……。しょボン……。"]]},
 green:{by:"ひょえボン",bg:"sunset",intro:"畑の帰り道。ひょえボンが、{p}の袖をぎゅっとつかんでいる。",r:"……あ、あの。ボン、{p}と、お話ししたくて……。もぐじゃ、だめ……？",c:"あれ〜、ひょえボンも一緒に来る〜？ にぎやかで、うれしいなあ〜。",
  o:[["「ひょえボンも一緒に来なよ」",2,"わあ〜、やったね〜！ みんなでお野菜、収穫しよ〜！","うち、うれしくて、おなかすいちゃった〜。ボーン！"],["「今日はもぐボンと」",1,"うん〜、ごめんね〜、ひょえボン。あしたは一緒にね〜。","うち、ちゃんと約束、覚えてるからね〜。"],["「ひょえボンと行くよ」",0,"そっか〜……。うち、ひとりで畑にもどるね〜。","……しょボン〜。"]]},
-purple:{by:"にじボン",bg:"clear",intro:"昼下がり。にじボンが、虹色のペロペロキャンディを片手に仁王立ちしている。",r:"よく聞けい、{p}！ 我輩と文学談義を交わす時間であるぞ！ ねむボンなど放っておけ！",c:"……ふあ……。にじ……声、おおきい……。……いま、ぼくとお昼寝の、時間……。",
+purple:{by:"にじボン",bg:"clear",intro:"昼下がり。にじボンが、つやつやの柿を片手に仁王立ちしている。",r:"よく聞けい、{p}！ 我輩と文学談義を交わす時間であるぞ！ ねむボンなど放っておけ！",c:"……ふあ……。にじ……声、おおきい……。……いま、ぼくとお昼寝の、時間……。",
  o:[["「ねむボンとお昼寝するよ」",2,"……ありがと。……ぼく、うれしい……。","……おやすみ……。"],["「にじボンも一緒に昼寝しよう」",1,"……にじも……？ ……いいけど、ねる場所は、僕のとなり……。","……ふふ。……いいね……。"],["「にじボンの話を聞く」",0,"……そっか……。……いってらっしゃい……。","(ぱたり、と膝に顔を伏せてしまった)"]]},
 pink:{by:"ねむボン",bg:"night",intro:"夜の書斎。ねむボンが、{p}の肩にもたれて寝息を立てている。",r:"……すぅ……。……{p}の肩、ちょうどいい……。……ぐー……。",c:"あ、あの……ね、ねむさん、そこは……その……。……わ、私も、そこに……。",
  o:[["「てれボンも隣においで」",2,"えっ、えっ……！ あ、ありがとうございます……！","(顔を真っ赤にして、そっと隣に座った)"],["「そっとしておこう」",1,"……は、はい。……ねむさんの寝顔、かわいいです……。","(小さく微笑んだ)"],["「てれボン、おやすみ」",0,"……えっ。……あ、はい……。","(うつむいて、ページをめくる手が止まった)"]]},
 rainbow:{by:"てれボン",bg:"clear",intro:"書庫の前。てれボンが、頬を染めながら詩集を差し出してきた。",r:"あ、あの……{p}さん。この詩、感想を、聞かせてもらえますか……？",c:"ほう、なかなか良い詩であるな。……だが、我輩の前で堂々と手渡すとは、実に大胆である。",
  o:[["「にじボンの原稿も見たいな」",2,"うむ！ よく言った、{p}！ 我輩の最新作を、特別に見せてやろう！","わっはっは！ ……てれボン、お主もあとで感想を聞かせるのである！"],["「ふたりの詩を読み比べよう」",1,"ほう……読み比べとは、風流である。","うむ。……悪くないのだぞ。"],["「てれボンの詩だけ読む」",0,"……そうか。……我輩の原稿は、そっと引き出しに戻しておこう。","……しょボン。"]]}
 };
+/* ライバルの割り込み：相手は毎回ランダム */
+var RL={
+ red:"{p}！ ちょうどいいところに。アタシと勝負しなさいよ！ 今すぐ！",
+ yellow:"{p}ー！ きょうはわたしと遊ぼっ！ ポテト、奢っちゃうよ！",
+ blue:"あ、あの……{p}……。ボンと、いっしょに、いてくれる……？",
+ green:"{p}〜、うちと一緒に、おにぎり食べよ〜！",
+ purple:"……{p}……いっしょに、おひるね……しよ……",
+ pink:"あ、あの……{p}さん……。詩を、いっしょに、読みませんか……？",
+ rainbow:"{p}よ、我輩と文学談義を交わす時間であるぞ！"};
+var RJ={
+ red:"ちょっと！ {rn}、なにベタベタしてんのよ。アタシが先に約束してたでしょ！",
+ yellow:"えっ、{rn}！ ……わたしも、{p}ちゃんと遊びたかったなぁ。",
+ blue:"ひょえ……{rn}……。ボン、{p}と、約束してたのに……。",
+ green:"あれ〜、{rn}〜？ うちも、{p}しゃんと一緒にいたいなぁ〜。",
+ purple:"……ふあ……{rn}……。……いま、ぼくと、いっしょの、時間……",
+ pink:"あ、あの……{rn}……。わ、私も、その……{p}さんと……。",
+ rainbow:"む……{rn}、割り込むとは、感心せぬな。我輩が先であるぞ。"};
+var RC={ /* [先約を選ぶ, みんなで, 相手を選ぶ] */
+ red:["……っ！ ふ、ふん。覚えてたなら、早く言いなさいよ。","……しょうがないわね。今日だけよ。アタシだって、分けてあげるくらいできるんだから。","……どうぞご勝手に！ 知らないわよ！"],
+ yellow:["わあ、うれしい！ ありがとう、{p}ちゃん！","三人でいっしょ、いいね！ にぎやかで、楽しそう！","……うん、いってらっしゃい。……わたしは、ひとりでも、歌えるから。"],
+ blue:["……ほんと？ ボン、うれしい……！","……三人……？ ……それなら、こわくない……かな。","……あ。……そう、なんだ……。……しょボン……。"],
+ green:["やった〜！ うれしいなぁ〜。ボーン！","みんなで食べるのも、おいしいよね〜！","……そっか〜。……うち、おなかすいたまま、待ってるね〜。"],
+ purple:["……ん……ありがと……。……ぼく、うれしい……","……みんなで……ねる……？ ……いいけど、ぼくのとなり……","……そっか……。……いってらっしゃい……"],
+ pink:["あ……ありがとうございます……。……う、うれしい……","……みなさんで……。……は、はい、それなら……","……あ、はい……。……いってらっしゃい……。……だ、大丈夫、です……"],
+ rainbow:["うむ！ よく言った、{p}！ 我輩、見直したぞ。","ほう……みなで、とは、風流である。……悪くないのだぞ。","……ふむ。……好きにするがよい。……我輩は、別に、気にしておらぬ。"]};
+var RY={ /* 相手のボンの反応 [先約を選ばれたとき, 選んだとき] */
+ red:["……ふん。べ、別に、いいわよ。次は、アタシが先に取るからね！","よし！ やっぱり、アタシを選ぶと思ってたわ！"],
+ yellow:["そっかぁ。うん、また今度ね！","やったぁ！ わーい、ポテト、いっぱい買おう！"],
+ blue:["……あ。……そう、なんだ。……ひょえ……。","……ほんと……？ ボン、うれしい……。"],
+ green:["そっか〜。じゃあ、またね〜。","わ〜い、やった〜！ おにぎり、分けっこだよ〜！"],
+ purple:["……ん……。……またね……","……ん……。……ありがと……いこ……"],
+ pink:["……あ、はい……。……また、今度……","……わ、私と……！？ ……は、はい……っ！"],
+ rainbow:["……うむ。……仕方あるまい。また、次の機会にしよう。","うむ、うむ！ 実に気分がよいぞ！ わっはっは！"]};
+function nick(cur,r){
+  var base=r.name.replace("ボン","");
+  if(cur.id==="rainbow")return r.name;
+  if(cur.id==="green"&&r.id==="blue")return base;
+  if(cur.id==="pink"&&r.id==="blue")return base+"ちゃん";
+  if(cur.id==="blue"&&r.id==="yellow")return base+"ちゃん";
+  return base+HON[cur.name];
+}
+function isRep(c){return !!(seen[c.id+"_love"]||seen[c.id+"_special"])}
+var R2={red:"……っ！ ……ばか。そういうの、初めてじゃないみたいに言うんじゃないわよ。",yellow:"えへへ。……なんだか、ずっと前から、聞いてた気がするよ。",blue:"……ボン、その言葉、どこかで、聞いた気がする……。……ふしぎ。",green:"うちも、同じこと、思ってた気がするよ〜。……ふしぎだね〜。",purple:"……ん……。……それ、夢で、聞いた……。……でも、ほんもののほうが……いい……",pink:"……あ……。……その言葉、どこかの詩で……読んだ気が……。……い、いえ、私の、勘違いです……",rainbow:"……ふむ。……既視感であるか。……だが、何度聞いても、悪くない。"};
 function rivalBlock(c){
-  var r=RIV[c.id], opts=r.o.map(function(o){
-    var rs=[S(o[2],{fx:o[1]>=2?"happy":(o[1]===0?"droop":"")})]; if(o[3])rs.push(o[3].charAt(0)==="("?N(o[3]):S(o[3]));
-    return O(o[0],o[1],rs)});
-  return [N(r.intro,{bg:r.bg,sprite:true}),S(r.r,{who:r.by}),S(r.c,{fx:null}),C.apply(null,opts)];
+  var pool=CHARS.filter(function(x){return x.id!==c.id}), r=pool[Math.floor(Math.random()*pool.length)], rn=nick(c,r);
+  var cc=RC[c.id], ry=RY[r.id];
+  return [N("そこへ、"+r.name+"がやってきた。",{bg:"clear",sprite:true}),
+    S(RL[r.id],{who:r.name}),S(RJ[c.id].replace("{rn}",rn),{fx:null}),
+    C.apply(null,[Object.assign(O("「"+c.name+"との約束が先だよ」",2,[S(cc[0],{fx:"happy"}),S(ry[0],{who:r.name})]),{flag:"R"}),
+      O("「みんなで一緒にいよう」",1,[S(cc[1],{fx:null}),N("三人は、顔を見合わせて、ちいさく笑った。")]),
+      O("「"+r.name+"と行くね」",0,[S(cc[2],{fx:"droop"}),S(ry[1],{who:r.name})])].concat(isRep(c)?[Object.assign(O("🔁「なんだか、前にも同じことがあった気がする」",2,[S(cc[0],{fx:"happy"}),N("ふたりは、ふしぎそうに顔を見合わせて、ちいさく笑った。"),S(ry[0],{who:r.name})]),{flag:"R"})]:[]))];
+}
+
+/* ---------- 告白前の「大切な夜」 ---------- */
+var CN={
+ red:["夜。公園の街灯の下。おこボンが、ベンチに座って、ずっと、足をぶらぶらさせていた。","……ねえ。……あんたと、勝負じゃなくて、ただ、いっしょにいたいって、思うのよ。……おかしい？",
+  ["……っ！ ……そ、そう。……じゃあ、聞いてあげる。……あとで、ちゃんと。","……ふん。……いいわよ。いくらでも、座ってなさい。","……そ。……べ、別に、急かしてないわよ。……ゆっくり考えなさい。"]],
+ yellow:["夜。広場のステージ。にこボンが、誰もいない客席に向かって、ひとりで、歌っていた。","……ねえ、{p}ちゃん。わたしね、みんなに好かれたくて、ずっと笑ってきたんだ。でも、{p}ちゃんの前だと、笑わなくても、いいかなって、思えるの。",
+  ["……うれしい。……じゃあ、聞かせてね。あとで、ちゃんと。","うん、いいよ！ いくらでも、いっしょに、いよう！","……うん。ゆっくりで、いいよ。わたし、待つのも、とくいだよ。"]],
+ blue:["夜。大きな家の縁側。ひょえボンが、{p}の袖をつまんだまま、星を見上げていた。","……ボンね、夜も、ちょっとだけ、こわくなくなったの。……{p}が、いてくれるから。",
+  ["……ほんと？ ……じゃあ、ボン、ちゃんと聞くね。……あとで。","……うん。……いっしょに、いて。……ずっと。","……だいじょうぶ。……ボン、待てるよ。……ゆっくり、ね。"]],
+ green:["夜。居間のちゃぶ台。もぐボンが、湯気のたつお味噌汁を、ふたつ、ならべた。","……{p}しゃん〜。うちね、ごはんは、だれと食べるかが、いちばん大事だって、思うんだ〜。……{p}しゃんと食べるごはんが、いちばんおいしいんだよ〜。",
+  ["……うん〜。じゃあ、あとで、ちゃんと聞かせてね〜。","うん〜、いくらでも食べてって〜。おかわりも、あるよ〜。","……ゆっくりで、いいよ〜。お味噌汁、冷めても、あっためるから〜。"]],
+ purple:["夜。縁側。ねむボンが、毛布を二人分かけて、星をながめていた。","……ん……。……ねむらないで……起きてる……。……{p}と、いっしょの夜……もったいなくて……",
+  ["……ん……。……じゃあ、聞かせて……。……あとで……ちゃんと……","……ん……。……いっしょに……もう少し……","……ん……。……いいよ……。……ゆっくり……ね……"]],
+ pink:["夜。ほしみ台。てれボンが、白い息を、ふうっとはいて、星を見上げた。","……あ、あの……。星を見るたびに、{p}さんの顔が、うかぶんです……。……へ、変ですよね……",
+  ["……っ。……は、はい……。……あとで、ちゃんと……お聞きします……","……は、はい……。……もう少し……いっしょに……","……だ、大丈夫、です……。……いつまでも……お待ちします……"]],
+ rainbow:["夜。博物館の閉館後。にじボンが、誰もいない展示室で、窓の外の月を見上げていた。","……お主。我輩は、長くこの町を見てきた。……だが、今夜ほど、言葉に迷う夜は、はじめてである。",
+  ["……ふっ。……では、聞こう。……あとで、ちゃんと、最後まで聞かせるのだぞ。","……うむ。……ならば、もう少し、月でも眺めておるか。","……よかろう。……我輩は、待つのも、得意である。……柿のように、な。"]]};
+function nightBlock(c){
+  var n=CN[c.id];
+  return [Object.assign(N(n[0],{bg:"night",sprite:true,fx:null}),{minPts:1}),
+    Object.assign(S(n[1],{fx:null}),{minPts:1}),
+    Object.assign(C.apply(null,[
+      Object.assign(O("「今夜、ちゃんと気持ちを伝えたい」",2,[S(n[2][0],{fx:"happy"})]),{flag:"Z"}),
+      Object.assign(O("「もう少しだけ、そばにいたいな」",1,[S(n[2][1],{fx:null})]),{flag:"W"}),
+      Object.assign(O("「……まだ、よく分からないんだ」",0,[S(n[2][2],{fx:"droop"})]),{flag:"M"})].concat(isRep(c)?[Object.assign(O("🔁「ずっと前から、言いたかったんだ」",2,[S(R2[c.id],{fx:"happy"})]),{flag:"Z"})]:[])),{minPts:1})];
 }
 /* ---------- ホワイトデー的な贈り物 ---------- */
 var GIFT={
@@ -1467,7 +1650,7 @@ blue:["ひょえボンが、もじもじしながら「お返し……ある？�
 green:["もぐボンが、期待に満ちた顔で「お返し〜？」とのぞき込んできた。",[["山盛りのおにぎり弁当",2,"ボーン！ やった〜！ 世界一の贈り物だよ〜！","うち、{p}の分も、ちゃんと残して……残して……あ〜ん。"],["果物のかごもり",1,"わあ〜、つやつや〜。おいしそ〜。","えへへ〜、ありがとう〜。"],["ダイエット本",0,"ええ〜！？ うち、そんなにぽっちゃりかな〜……。","……しょボン〜。"]]],
 purple:["ねむボンが、まぶたを半分閉じたまま「……お返し……？」と呟いた。",[["ふかふか枕",2,"……！ ……これ……最高……。……もう、離れない……。","(受け取ったまま、その場で寝息をたて始めた)"],["ホットミルク",1,"……あったかい。……ありがと……。","……ふわぁ……幸せ……。"],["目覚まし時計",0,"……ボン!? ……それ……いちばん、いらない……。","……しょボン……。"]]],
 pink:["てれボンが、胸の前で手を組んで、もじもじしている。",[["万年筆と原稿用紙",2,"あ……あの……！ ありがとうございます……！ 一生、使います……。","(両手でぎゅっと胸に抱きしめた)"],["オムライス弁当",1,"あ、ありがとうございます……。……おいしそう……。","(小さな声で「いただきます」と言った)"],["派手なアクセサリー",0,"ひゃっ……わ、私には、まぶしすぎます……。","……ご、ごめんなさい……。"]]],
-rainbow:["にじボンが、腕を組んで「我輩への贈り物は？」と胸を張っている。",[["虹色のペロペロキャンディ",2,"うむ！ よく分かっておる！ 我輩の好物をしかと把握しておるとは！","わっはっは！ 褒美に、今夜の物語の主役にしてやろう！"],["古書の詩集",1,"ほう……趣味が良いな。大切に読ませてもらうぞ。","うむ、お主の気持ち、しかと受け取った。"],["万馬券の予想紙",0,"……ボン!? ……我輩は、そういう、俗な者ではないのだぞ！","……いや、少しだけ、気になる、が……。しょボン。"]]]
+rainbow:["にじボンが、腕を組んで「我輩への贈り物は？」と胸を張っている。",[["つやつやの柿",2,"うむ！ よく分かっておる！ 我輩の好物をしかと把握しておるとは！","わっはっは！ 褒美に、今夜の物語の主役にしてやろう！"],["古書の詩集",1,"ほう……趣味が良いな。大切に読ませてもらうぞ。","うむ、お主の気持ち、しかと受け取った。"],["万馬券の予想紙",0,"……ボン!? ……我輩は、そういう、俗な者ではないのだぞ！","……いや、少しだけ、気になる、が……。しょボン。"]]]
 };
 function giftBlock(c){
   var g=GIFT[c.id], opts=g[1].map(function(o){
@@ -1536,7 +1719,7 @@ yellow:["sunset","ボン界のゲームセンター。にこボンが、クレ�
 blue:["clear","ボン界の病院の待合室。ひょえボンが、順番待ちの椅子の上で小さく縮こまっている。健康診断は希望制だけど、自分で決めたらしい。","ボン、がんばるって決めたの……。でも、注射、こわい……ぷるぷる……。",[["手をぎゅっと握る",2,"……あったかい。……ボン、いける気がする……！","(終わったあと、ふにゃっと笑った。ほんの少し、誇らしげだった)"],["「終わったらおにぎりね」",1,"……おにぎり！ ……じゃあ、がんばる……。","(しょボン……と言いながらも、背筋がぴんと伸びた)"],["「痛くないよ」",0,"……うそ。ぜったい、痛い……。","ひょえぇ……。ボン、帰りたい……。"]]],
 green:["night","夜。もぐボンが、冷蔵庫の前で真剣な顔で立っている。手には、ちょっと怪しい匂いのする煮物。","これ、あした食べようと思ってた煮物なんだけど〜……。ボン界でも、食中毒ってあるんだよね〜……。",[["「やめておこう」",2,"……そうだね〜。うち、ちゃんと我慢するよ〜。ボーン……。","(代わりに、新しいおにぎりを一緒に握った)"],["「少しだけ匂いをかいでみよう」",1,"くんくん……だめだ〜、これはアウトだね〜。","よかった〜。{p}がいなかったら、食べてたよ〜。"],["「もったいないから食べよう」",0,"えっ、だめだよ〜！ おなか、いたくなっちゃうよ〜！","……うち、心配で眠れなくなりそう〜。しょボン……。"]]],
 purple:["night","ボン界の夜の街は、早く灯りが消える。ねむボンが、街灯の下で、オルゴールを抱えてぼんやり立っていた。","……みんな、早く、寝ちゃうんだね……。……ぼくは、もうすこし、起きてたい……。",[["オルゴールを一緒に聴く",2,"……きれい……。……この音、すき……。","(ねむボンの瞼が、ゆっくりと降りていった。肩に、そっともたれた)"],["ホットミルクを買ってくる",1,"……ありがとう……。……あったかい……。","……{p}と飲むと、ちょっとだけ、おいしい……。"],["「遅いから帰ろう」",0,"……うん……。……そうだね……。","(オルゴールを抱えたまま、小さく歩き出した)"]]],
-pink:["clear","ボン界の図書館。てれボンが、本棚のあいだで、お気に入りの一冊を抱えて固まっている。誰かに声をかけられるのを待っていたらしい。","あ、あの……ここ、静かで、好きなんです……。{p}さんも、本、好きですか……？",[["「おすすめの本を教えて」",2,"は、はいっ！ あの……この詩集が、あの……！","(小さな声で、でも夢中で、一時間も語ってくれた)"],["「一緒に静かに読もう」",2,"……はい。……幸せです。","(ページをめくる音だけが、ふたりを包んだ)"],["「ここ、暗いね」",0,"……あ、あ、すみません……。","(うつむいた。栞が、ひらりと落ちた)"]]],
+pink:["clear","ボン界のこころ文庫。てれボンが、本棚のあいだで、お気に入りの一冊を抱えて固まっている。誰かに声をかけられるのを待っていたらしい。","あ、あの……ここ、静かで、好きなんです……。{p}さんも、本、好きですか……？",[["「おすすめの本を教えて」",2,"は、はいっ！ あの……この詩集が、あの……！","(小さな声で、でも夢中で、一時間も語ってくれた)"],["「一緒に静かに読もう」",2,"……はい。……幸せです。","(ページをめくる音だけが、ふたりを包んだ)"],["「ここ、暗いね」",0,"……あ、あ、すみません……。","(うつむいた。栞が、ひらりと落ちた)"]]],
 rainbow:["clear","今日は、種族の誕生日。ボン界じゅうが、ほんのり浮かれている。にじボンが、広場の高台で、胸を張って演説の準備をしていた。","よく聞けい！ 本日は、最初のボンが生まれた日である！ ……もっとも、その姿も名も、誰も知らぬがな。わっはっは！",[["「最初のボンに乾杯しよう」",2,"うむ！ それでこそ、お主である！ 紅茶で乾杯だ！","最初のボンも、きっと見ておるであろう。……我輩のこの美声をな！"],["「祝わない国もあるんだよね」",1,"うむ。国によって、それぞれである。……我輩は、盛大に祝う派だがな！","祝いたい者が祝う。それが、ボンの流儀である。"],["「普通の日じゃない？」",0,"むう……。お主、夢がないな。","……しょボン。我輩だけでも祝うのだ。"]]]
 };
 function bevtBlock(c){
@@ -1555,7 +1738,7 @@ var CHARS=[
  {id:"yellow",name:"にこボン",acc:"#f2b705",fg:"#3b2f2f",blurb:"距離感ゼロの友だち名人。ポテトが大好き",script:routeYellow,lv:2,love:7,friend:4,
   fx:{n:0,h:1,j:3,s:2,d:0},ends:ENDS.yellow,ask:"お名前、教えてっ！\n(8もじまで)"},
  {id:"blue",name:"ひょえボン",acc:"#2f6fd6",fg:"#fff",blurb:"最年少でいちばん小柄。ぜんぶこわい",script:routeBlue,lv:1,love:6,friend:3,
-  fx:{n:3,h:3,j:0,s:0,d:1},ends:ENDS.blue,ask:"あわわ…お名前、おしえて…\n(8もじまで)"},
+  fx:{n:3,h:3,j:0,s:0,d:1},ends:ENDS.blue,ask:"ひょえ…お名前、おしえて…\n(8もじまで)"},
  {id:"green",name:"もぐボン",acc:"#2e9b6a",fg:"#fff",blurb:"食べ物の話ばかり。料理上手の食いしん坊",script:routeGreen,lv:2,love:7,friend:4,
   fx:{n:0,h:2,j:0,s:1,d:3},ends:ENDS.green,ask:"お名前をおしえてほしいな〜！\n(8もじまで)"},
  {id:"purple",name:"ねむボン",acc:"#8a5cc4",fg:"#fff",blurb:"どこでも寝る。ことば少なめ、ホットミルク好き",script:routePurple,lv:3,love:8,friend:5,
@@ -1567,6 +1750,10 @@ var CHARS=[
 ];
 
 CHARS.forEach(function(c){c.love+=3;c.friend+=3});
+CHARS.forEach(function(c){if(c.id==="blue"){c.love+=2;c.friend+=1}});
+/* 日数の拡張で最大♡が増えた分、基準を同じ割合で上げる */
+var KSCALE={red:48/34,yellow:48/34,blue:54/46,green:48/34,purple:48/34,pink:48/34,rainbow:54/40};
+CHARS.forEach(function(c){c.love=Math.round(c.love*KSCALE[c.id]);c.friend=Math.round(c.friend*KSCALE[c.id])});
 var CONF={
 red:{ask:"……で、さっきの続きは？ ちゃんと最後まで言いなさいよ。聞いてあげるから。",yes:"ば、ばかっ……！ そんなの、アタシだって……とっくに、好きだったんだからっ！"},
 yellow:{ask:"さっきのお話、ちゃんと最後まで聞かせてほしいな。{p}の口から、聞きたいんだ。",yes:"えっ……！ ……うんっ！ うんうんうんっ！ だいすきっ！ だいすきだよーっ！"},
@@ -1576,21 +1763,21 @@ purple:{ask:"……ん……{p}……さっきの、続き……きかせて…�
 pink:{ask:"あ、あの……さっきの……続き……ちゃんと、聞かせて、ください……。……は、はい……聞きます……",yes:"は、はいっ……！ ……わ、私も……ずっと、ずっと……好きでしたっ……！"},
 rainbow:{ask:"ふむ。さっきの言葉、まだ途中であろう。我輩に、最後まで聞かせてみよ。",yes:"……ふっ。我輩の人生で、最高の一行を貰ったぞ。……よろしく頼む。我が愛しき人よ。"}};
 var DATE={
-red:{f:[2,"わっ、屋台！ やきそば、りんご飴、たこ焼き……あんたにしては、センスいいじゃない！"],s:[1,"海ぃ？ ……ま、風は気持ちいいけど。砂が靴に入るのだけは許さないわよ。"],l:[0,"図書館？ 静かにしなきゃいけないとこでしょ！ ……アタシが黙ってられると思うわけ？ ほら、追い出された！"],p:[1,"ピクニック？ ……おにぎり、作ってきたんでしょうね。まあ、芝生は悪くないわ。"],
- a:[2,"ジェットコースター！ ほら、乗るわよ！ ……叫ぶのは、あんたの方なんだからね！"],c:[1,"喫茶店……ま、パフェくらいなら付き合ってあげる。ちょっと、一口ちょうだいよ。"],h:[0,"星？ ……ずっと上を見てると、首が痛くなるのよ。寒いし、もう帰る！"],o:[1,"温泉街で足湯ね。……ふぅ、悪くない。べ、別にくつろいでなんかないわよ！"]},
-yellow:{s:[2,"うみーっ！ 波とおいかけっこしよっ！ ほら、はやくはやくーっ！"],f:[1,"おまつり！ ……でも人がいっぱいで、はぐれちゃうかも。手、つないでもいい？"],l:[0,"としょかん……？ しーっ、って言われるの、にがてなんだよねぇ……ぽわぁ……"],p:[1,"ピクニック！ ごろごろして、おにぎり食べて、雲の形あてっこしよーっ！"],
- a:[2,"ゆうえんちー！ ぜんぶのりもの、はしごしよっ！ ほら、はやくはやくーっ！"],c:[1,"喫茶店！ ポテト……あるかな？ あっ、あった！ ここのポテト、さいこうー！"],h:[1,"わぁ……ほしがいっぱい。いつもさわがしいのに、今だけは、しーんとしちゃうね。"],o:[0,"おんせん……あつすぎて、のぼせちゃうよぉ……くらくら〜……"]},
-blue:{s:[2,"うみ……人が少なくて、すてき……。波の音、ひょえ〜って、ちょっとだけ好きかも……。"],l:[1,"と、図書館……静かで落ち着く……。でも、ページをめくる音にもびくっとしちゃう……。"],f:[0,"ひょえぇぇ！？ 人がいっぱい！ 太鼓の音が！ む、むりむりむりぃぃ……！"],p:[1,"ピクニック……芝生の上なら、ころんでも痛くないよね……。……あ、虫……！ ひょえっ！"],
- h:[2,"星空……静かで、こわくない……。{p}が隣にいてくれるから、星が、少しだけ近く見える……。"],c:[1,"喫茶店……あたたかい……。ココアを両手で包むと、ほっとするね……。"],a:[0,"ひょえぇぇ！？ ジェットコースター！？ む、むりむりむりぃぃ！ ……か、観覧車なら……あ、高いぃ……！"],o:[1,"温泉……ひろい湯船は、ちょっとこわいけど……足湯なら、ぽかぽか……。"]},
-green:{f:[2,"屋台だぁ〜っ！ たこ焼き、焼きそば、わたあめ〜！ 全部制覇するよ〜！ ほら、{p}も食べて食べて〜！"],s:[1,"海だぁ〜……！ お弁当持ってくればよかったなぁ〜。……あ、海の家に焼きとうもろこしがあるよ〜！"],l:[0,"図書館……？ おなかの音、響いちゃうよ〜……。ぐぅ〜。……し、しーっ、聞こえてるよ〜！"],p:[2,"ピクニック〜！？ お弁当、いっぱい作ってきたよ〜！ から揚げに、卵焼きに、おにぎりに……全部食べていいんだよ〜！"],
- c:[2,"喫茶店〜！ ナポリタン、プリン・ア・ラ・モード、ホットケーキ……ぜーんぶ頼もうよ〜！ ……お財布は大丈夫〜？"],a:[1,"遊園地だぁ〜……！ ポップコーンにチュロス、食べ歩きもたのしみだよ〜！ 乗り物は……ほどほどでいいかな〜。"],o:[1,"温泉街かぁ〜。温泉まんじゅうに、温泉卵……食べ歩きだね〜！ ほかほかしていい気分だよ〜。"],h:[0,"星空……？ きれいだけど……おなか、すいてきたよぉ〜……。ぐぅ〜。"]},
-purple:{s:[2,"……波の音……いい……。……ここで、ねる……。……{p}の肩、かりる……すやぁ……"],l:[1,"……図書館……しずか……。……ほんの上で、ちょっとだけ……ぐぅ。"],f:[0,"……うるさい……。……ねむれない……。……かえりたい……。"],p:[2,"……ピクニック……芝生で、ひなたぼっこ……。……すやぁ。……ひざまくら、かりる……。"],
- o:[2,"……温泉……ほかほか……。……ここで、一生ねたい……。……すや……"],h:[1,"……ほし……。……ねむりながら、みる……ゆめみたい……。……すぅ……"],c:[1,"……喫茶店……ふかふかの椅子……。……あたたかいミルク……ねむい……。"],a:[0,"……ジェットコースター……こわい……ねむれない……。……かえる……。"]},
-pink:{l:[2,"あ、あの……静かな場所、すき、です……。……同じ本に手がふれて、ど、どきっ……なんて……っ！"],s:[1,"うみ……夕やけがきれい……。……あ、あの、横にいても、いいですか……？"],f:[0,"わわっ、人が……！ ひ、ひとごみは……は、はずかしくて……っ！ ……か、帰りたい……"],p:[2,"ぴ、ピクニック……！？ お、お弁当、作ってきました……！ ……ふ、不格好ですけど……食べて、くれますか……？"],
- h:[2,"ほ、星空……ロマンチック……ですね……。……ねえ、あの星、{p}みたい……なんて、い、言っちゃった……！"],c:[1,"あ、あの……窓際のお席で、ふ、ふたりで……ケーキ、はんぶんこ……しませんか……？"],a:[1,"ゆ、遊園地……！ お化け屋敷……だけは……む、むりです……！ ……し、しがみついちゃうから……っ！"],o:[0,"温泉街……ゆ、湯けむりで前が見えなくて……こ、転んじゃった……いたた……"]},
-rainbow:{l:[2,"ほう、図書館とは気が利くな。静けさの中で言葉に浸る……これぞ文豪の嗜みよ。"],s:[1,"ふむ、海か。寄せては返す波は、詩の韻律に似ておる。……悪くない。"],f:[1,"祭りか。賑わいも、創作の糧となろう。……ほれ、我輩にも、りんご飴を一つ買うがよい。"],p:[0,"ピクニックか。……蟻や虫が原稿に集るのが気に食わぬ。我輩、屋内の方が筆が進むのだ。"],
- c:[2,"喫茶店か。ふむ、コーヒーの香りに筆が踊る。ここは文豪のホームグラウンドよ。"],h:[1,"星空か。……万葉の歌人も、この空を見上げたのであろうな。"],o:[1,"温泉街とは。湯治で名を残した文豪も数多い。我輩も一句、ひねってみようか。"],a:[0,"遊園地……だと？ 回る乗り物は、筆の運びを乱す。……我輩、酔いそうだ。"]}};
-var PLACE={f:"🏮 夏祭りの屋台へ",s:"🌊 夕ぐれの海辺へ",l:"📚 しずかな図書館へ",p:"🧺 公園でピクニック",a:"🎡 遊園地へ",c:"☕ 喫茶店へ",h:"🌌 星空の丘へ",o:"♨ 温泉街の足湯へ"};
+red:{f:[2,"わっ、公園がお祭りだ！ ごまだんご、やきとり、手づくりおにぎり……あんたにしては、センスいいじゃない！"],s:[1,"海ぃ？ ……ま、風は気持ちいいけど。砂が靴に入るのだけは許さないわよ。"],l:[0,"こころ文庫？ 静かにしなきゃいけないとこでしょ！ ……アタシが黙ってられると思うわけ？ ほら、しおりボンに、しーって言われたじゃない！"],p:[1,"ピクニック？ ……おにぎり、作ってきたんでしょうね。まあ、芝生は悪くないわ。"],
+ a:[2,"ボンタワー！ 階段で上まで競走よ！ ……息が切れてるのは、あんたの方なんだからね！"],c:[1,"喫茶店……ま、パフェくらいなら付き合ってあげる。ちょっと、一口ちょうだいよ。"],h:[0,"星？ ……ずっと上を見てると、首が痛くなるのよ。寒いし、もう帰る！"],o:[1,"銭湯ね。……ふぅ、悪くない。べ、別にくつろいでなんかないわよ！ ゆげボンに、にらまれたくらいなんだから！"]},
+yellow:{s:[2,"うみーっ！ 波とおいかけっこしよっ！ ほら、はやくはやくーっ！"],f:[1,"おまつり！ ……でも人がいっぱいで、はぐれちゃうかも。手、つないでもいい？"],l:[0,"こころ文庫……？ しーっ、って言われるの、にがてなんだよねぇ……ぽわぁ……"],p:[1,"ピクニック！ ごろごろして、おにぎり食べて、雲の形あてっこしよーっ！"],
+ a:[2,"ボンタワー！ てっぺんまでのぼって、虹をさがそっ！ ほら、はやくはやくーっ！"],c:[1,"喫茶店！ ポテト……あるかな？ あっ、あった！ ここのポテト、さいこうー！"],h:[1,"わぁ……ほしみ台、ほしがいっぱい。いつもさわがしいのに、今だけは、しーんとしちゃうね。"],o:[0,"にじのゆ……あつすぎて、のぼせちゃうよぉ……くらくら〜……"]},
+blue:{s:[2,"うみ……人が少なくて、すてき……。波の音、ざぁって、ちょっとだけ好きかも……。"],l:[1,"こ、こころ文庫……静かで落ち着く……。でも、ページをめくる音にもびくっとしちゃう……。"],f:[0,"ひょえっ！？ 人がいっぱい！ 太鼓の音が！ む、むりむりむりぃぃ……！"],p:[1,"ピクニック……芝生の上なら、ころんでも痛くないよね……。……あ、虫……！ ひょえっ！"],
+ h:[2,"星空……静かで、こわくない……。{p}が隣にいてくれるから、星が、少しだけ近く見える……。"],c:[1,"喫茶店……あたたかい……。ココアを両手で包むと、ほっとするね……。"],a:[0,"ひょえっ！？ ボンタワーの展望台……！？ た、高いぃ……！ む、むりむりむりぃぃ……！ ……か、下を見なければ……あ、見ちゃった……！"],o:[1,"銭湯……ひろい湯船は、ちょっとこわいけど……踏み台のあるボンサイズの湯船なら、ぽかぽか……。"]},
+green:{f:[2,"お祭りだぁ〜っ！ ごまだんご、やきとり、お赤飯、手づくりおにぎり〜！ 全部制覇するよ〜！ ほら、{p}も食べて食べて〜！"],s:[1,"海だぁ〜……！ お弁当持ってくればよかったなぁ〜。……あ、海の家に焼きとうもろこしがあるよ〜！"],l:[0,"こころ文庫……？ おなかの音、響いちゃうよ〜……。ぐぅ〜。……し、しーっ、聞こえてるよ〜！"],p:[2,"ピクニック〜！？ お弁当、いっぱい作ってきたよ〜！ から揚げに、卵焼きに、おにぎりに……全部食べていいんだよ〜！"],
+ c:[2,"喫茶店〜！ ナポリタン、プリン・ア・ラ・モード、ホットケーキ……ぜーんぶ頼もうよ〜！ ……お財布は大丈夫〜？"],a:[1,"ボンタワーだぁ〜……！ 展望台の下のお店で、ごまだんご、食べようよ〜！ 上は……ちょっと、足がふるえるかな〜。"],o:[1,"銭湯かぁ〜。上がったあとの、ごまだんごが楽しみだよ〜！ ほかほかしていい気分だね〜。"],h:[0,"星空……？ きれいだけど……おなか、すいてきたよぉ〜……。ぐぅ〜。"]},
+purple:{s:[2,"……波の音……いい……。……ここで、ねる……。……{p}の肩、かりる……すやぁ……"],l:[1,"……こころ文庫……しずか……。……ほんの上で、ちょっとだけ……ぐぅ。"],f:[0,"……うるさい……。……ねむれない……。……かえりたい……。"],p:[2,"……ピクニック……芝生で、ひなたぼっこ……。……すやぁ。……ひざまくら、かりる……。"],
+ o:[2,"……銭湯……ほかほか……。……ここで、一生ねたい……。……すや……"],h:[1,"……ほしみ台……。……ねむりながら、みる……ゆめみたい……。……すぅ……"],c:[1,"……喫茶店……ふかふかの椅子……。……あたたかいミルク……ねむい……。"],a:[0,"……展望台……たかい……ねむれない……。……かえる……。"]},
+pink:{l:[2,"あ、あの……こころ文庫……私の、いちばん好きな、静かな場所です……。……同じ本に手がふれて、ど、どきっ……なんて……っ！"],s:[1,"うみ……夕やけがきれい……。……あ、あの、横にいても、いいですか……？"],f:[0,"わわっ、人が……！ ひ、ひとごみは……は、はずかしくて……っ！ ……か、帰りたい……"],p:[2,"ぴ、ピクニック……！？ お、お弁当、作ってきました……！ ……ふ、不格好ですけど……食べて、くれますか……？"],
+ h:[2,"ほ、星空……ロマンチック……ですね……。……ねえ、あの星、{p}みたい……なんて、い、言っちゃった……！"],c:[1,"あ、あの……窓際のお席で、ふ、ふたりで……ケーキ、はんぶんこ……しませんか……？"],a:[1,"ぼ、ボンタワー……！ 展望台は、たかくて……む、むりかも……です……！ ……し、しがみついちゃうから……っ！"],o:[0,"銭湯……ゆ、湯けむりで前が見えなくて……こ、転んじゃった……いたた……"]},
+rainbow:{l:[2,"ほう、こころ文庫とは気が利くな。静けさの中で言葉に浸る……これぞ文豪の嗜みよ。"],s:[1,"ふむ、しおかぜ町の海か。寄せては返す波は、詩の韻律に似ておる。……悪くない。"],f:[1,"祭りか。賑わいも、創作の糧となろう。……ほれ、我輩にも、ごまだんごを一つ買うがよい。"],p:[0,"ピクニックか。……蟻や虫が原稿に集るのが気に食わぬ。我輩、屋内の方が筆が進むのだ。"],
+ c:[2,"喫茶店か。ふむ、コーヒーの香りに筆が踊る。ここは文豪のホームグラウンドよ。"],h:[1,"ほしみ台か。……万葉の歌人も、この空を見上げたのであろうな。"],o:[1,"銭湯とは。煙突に虹の絵がある、あの店であるな。我輩も一句、ひねってみようか。"],a:[0,"ボンタワーの展望台……だと？ 人でごった返す場所は、筆の運びを乱す。……我輩、酔いそうだ。"]}};
+var PLACE={f:"🏮 公園の夏祭りへ",s:"🌊 しおかぜ町の海辺へ",l:"📚 こころ文庫へ",p:"🧺 公園でピクニック",a:"🗼 ボンタワーの展望台へ",c:"☕ こころ通りの喫茶店へ",h:"🌌 ほしみ台で星を見る",o:"♨ 銭湯「にじのゆ」へ"};
 var DASK={red:"どこ行くの？ ほら、行き先くらい、あんたが決めなさいよ！",yellow:"どこいくー？ きょうは{p}がきめていいよっ！",blue:"あ、あの……どこに、行く……？ {p}が、えらんで……いい、よ……？",green:"どこに行く〜？ 食べ物のあるところがいいな〜。{p}しゃんが決めていいよ〜！",purple:"……どこ、いく……？ ……{p}が、きめて……ぼく、ついてく……",pink:"あ、あの……どこに、行きましょうか……？ {p}さまが、決めて……ください……",rainbow:"さて、どこへ行くか。お主が決めるがよい。我輩は付き合ってやろう。"};
 var DASK3={red:"……行きたいとこ、あるのよ。……どこか、当ててみなさいよ。",yellow:"とっておきの場所があるんだ〜！ どこだと思う？",blue:"ボンの、すきな場所……あるの……。どこだと思う……？",green:"うちの、いちばん好きな場所があるんだよ〜。どこだと思う〜？",purple:"……すきな、ところ……ある……。……どこか、あててみて……",pink:"わ、私の……いちばん好きな場所……あるんです……。どこか、わかります……か……？",rainbow:"我輩の、とっておきの場所へ案内しよう。さて、どこか、当てられるか？"};
 function dateBlock(c,keys,intro){
@@ -1600,12 +1787,12 @@ function dateBlock(c,keys,intro){
 }
 var DATE3={
 red:[["🌶 激辛ラーメンの店へ",3,["激辛！？ ……ふんっ、望むところよ。アタシを誰だと思ってんの！ 大盛り、辛さMAXでっ！","〜〜っっ！ か、からっ……！ み、水……！ ……ふふ、でも、完食したわよ。あんたも、よく付き合ったわね。","ねえ。……汗かいてる顔、ちょっと、かっこよかったわよ。……ば、ばかっ、なんでもないわ！"]],["🥞 おしゃれなカフェへ",1,["おしゃれ……アタシには似合わないでしょ。……でも、ふわふわパンケーキは、悪くないわ。"]],["🎬 恋愛映画を観に行く",0,["恋愛映画ぁ！？ ……こ、こんなの、見られるわけないでしょ！ ……ほ、ほら、ポップコーンでも食べて黙ってなさいよ！"]]],
-yellow:[["🎮 ゲームセンターへ",3,["ゲームセンター！ ダンスゲーム、勝負しよっ！ ……あっ、プリクラもあるよ！ いっしょに撮ろっ！","ぎゅーっとくっついて、ピース！ ……わっ、距離ちかっ！ でも、これがいちばんいい顔になるんだよ！","できたー！ ……このプリクラ、宝物にするね。ずっとずっと、さいしょのページにはっておくんだ！"]],["🍟 ポテト食べ放題の店へ",1,["ポテト食べ放題！ ……もちろん大好きだけど、{p}と話すのを忘れて、食べすぎちゃった……えへへ。"]],["🖼 美術館へ",0,["びじゅつかん……？ ぜんぶ見ちゃだめ、さわっちゃだめ……うずうず……あっ、しまったぁ！ 怒られちゃったぁ！"]]],
-blue:[["🐰 ふれあい動物広場へ",3,["うさぎさん……！ ふわふわ……ちっちゃい……。……こわくない、こわくない……ひょえっ、手に乗った……！","……ふふ。あったかい。ドキドキが、ゆっくりになる……。{p}が、そばにいるおかげかな……。","あの……ありがとう。{p}といると、こわいことが、少しずつ、やさしくなるの……。"]],["🐠 雨の日の水族館へ",1,["水族館……暗くて、青くて、きれい……。……でも、ほら、雨の音が……ひょえ……ごろごろは、ない、よね……？"]],["👻 お化け屋敷へ",0,["ひょえぇぇぇぇぇ！！？ お、お化け屋敷！？ むりむりむりむりぃぃ！ ……き、気絶する……ぱたり……。"]]],
+yellow:[["🎮 ゲームセンターへ",3,["ゲームセンター！ ダンスゲーム、勝負しよっ！ ……あっ、プリクラもあるよ！ いっしょに撮ろっ！","ぎゅーっとくっついて、ピース！ ……わっ、距離ちかっ！ でも、これがいちばんいい顔になるんだよ！","できたー！ ……このプリクラ、宝物にするね。ずっとずっと、さいしょのページにはっておくんだ！"]],["🍟 ポテト食べ放題の店へ",1,["ポテト食べ放題！ ……もちろん大好きだけど、{p}と話すのを忘れて、食べすぎちゃった……えへへ。"]],["🏛 博物館へ",0,["はくぶつかん……？ ぜんぶ見ちゃだめ、さわっちゃだめ……うずうず……あっ、しまったぁ！ にじボンに、怒られちゃったぁ！"]]],
+blue:[["🌱 ようちえんの庭へ",3,["ここ、ボンの、すきな場所……。ちびボンたちが、ころころ転がって、遊んでる……。……こわくない、こわくない……。","……ふふ。ちびボンたちの声、ひびいてる。ドキドキが、ゆっくりになる……。{p}が、そばにいるおかげかな……。","あの……ありがとう。{p}といると、こわいことが、少しずつ、やさしくなるの……。"]],["🐠 雨の日の水族館へ",1,["水族館……暗くて、青くて、きれい……。……でも、ほら、雨の音が……ひょえ……ごろごろは、ない、よね……？"]],["👻 お化け屋敷へ",0,["ひょえぇぇぇぇぇ！！？ お、お化け屋敷！？ むりむりむりむりぃぃ！ ……き、気絶する……ぱたり……。"]]],
 green:[["🍙 おにぎり作り体験へ",3,["おにぎり作り体験〜！？ うちの得意分野だよ〜！ まかせて〜、ふわっと、きゅっ、が秘訣なんだよ〜！","ほら、{p}のぶんも握ったよ〜。具は、うちの気持ち、たっぷり入れといたからね〜。……あーん〜。","もぐ……ね〜、おいしい〜？ ……えへへ、うれしいな〜。うち、{p}におにぎり握るの、一生続けたいなぁ〜。"]],["🐟 水族館へ",1,["水族館かぁ〜。……あ、あのお魚、おいしそうだなぁ〜……って、見ちゃだめだよね〜！ ごめんなさ〜い！"]],["🧘 ヨガ教室へ",0,["ヨガ……〜？ おなかをへこませて、って……うち、そんなの無理だよぉ〜……ぐぅぅ〜。……し、静かにして、おなかぁ〜！"]]],
 purple:[["🌠 プラネタリウムへ",3,["……リクライニング、ふかふか……。……天井に、星……。……すぅ……ねむ……。","……ん……あ、{p}の手……あったかい……。……星より、こっちの方が……すき……。","……ふふ……おやすみ……。……あしたも、あさっても……いっしょに、ねむろ……。"]],["🎬 映画館へ",1,["……映画……暗い……ふかふか……。……すやぁ……あ、エンドロール……もう終わり……？"]],["🏃 朝のジョギングへ",0,["……ジョギング……？ ……朝……早すぎる……。……あし……うごかない……。……ぱたり。"]]],
 pink:[["📖 古本屋の詩集コーナーへ",3,["あ、あの、ここ……私の、いちばん好きな場所……。……この詩集、ずっと探してて……あっ、手が……っ！","……ふふ。……ね、一節だけ……読んでも、いいですか。……「ふたりの影が、ひとつに重なる、夕ぐれ」……","……な、なんて。……こ、この詩……私が、書いたんです。……{p}のこと、考えながら……っ！"]],["🌸 花畑へ",1,["お花畑……きれい……。……あ、あの……花の名前、ぜんぶ、知ってるんです……。……で、でも、{p}の方が、きれい……なんて……っ。"]],["🎤 カラオケへ",0,["か、カラオケ……！？ ひ、人前で歌うなんて……む、むりです……！ ……マイクが震える……ぷるぷる……"]]],
-rainbow:[["📚 文豪ゆかりの古書街へ",3,["ほう……古書街か。我輩の庭に、よくぞ連れて参った！ ここの紙の匂いは、何物にも代えがたい。","見よ、この初版本。……ほれ、お主も触れてみるがよい。物語が、指先から流れ込んでくるぞ。","……ふっ。お主と歩く古書街は、格別だ。……我輩の次の物語は、お主が主人公と決まった。覚悟せよ。"]],["🎸 ライブハウスへ",1,["ライブか。ふむ、音の洪水。……悪くない。創作の刺激にはなるな。……耳は、少々痛むが。"]],["🛍 ショッピングモールへ",0,["人混みと広告の洪水……。我輩の筆が、涙を流しておるわ。……早く出よう。頼むから、出よう。"]]]};
+rainbow:[["📚 梵京の古書街へ",3,["ほう……古書街か。我輩の庭に、よくぞ連れて参った！ ここの紙の匂いは、何物にも代えがたい。","見よ、この初版本。……ほれ、お主も触れてみるがよい。物語が、指先から流れ込んでくるぞ。","……ふっ。お主と歩く古書街は、格別だ。……我輩の次の物語は、お主が主人公と決まった。覚悟せよ。"]],["🎸 ライブハウスへ",1,["ライブか。ふむ、音の洪水。……悪くない。創作の刺激にはなるな。……耳は、少々痛むが。"]],["🛍 ぼんぼん通りの人ごみへ",0,["人混みと看板の洪水……。我輩の筆が、涙を流しておるわ。……早く出よう。頼むから、出よう。"]]]};
 function dateBlock3(c){
   var d=DATE3[c.id];
   var opts=d.map(function(x){return O(x[0],x[1],x[2].map(function(l,i){return S(l,{fx:x[1]>=3?"happy":(x[1]===0?"droop":"")})}))});
@@ -1615,16 +1802,429 @@ function bounds(q){ /* 場面のはじまり(bg指定つきナレーション)�
   var b=[];q.forEach(function(n,i){if(n.t==="say"&&n.who===""&&n.bg)b.push(i)});
   return b.slice(1);
 }
+
+/* ---------- 日数の拡張：追加の日 ---------- */
+var DAYX={
+ red:{
+  2:function(){return [
+    N("朝六時。公園に行くと、おこボンがもう、準備運動をしていた。足もとには、タオルと水筒。",{bg:"clear",sprite:true,fx:null}),
+    s("遅い！ アタシ、五分前からここにいるんだからね。……かけっこ、付き合いなさいよ。",{fx:null}),
+    C(
+      O("「いいよ、本気で走る！」と構える",2,[s("……ふん、いい目してるじゃない。手加減したら承知しないわよ。",{fx:"happy"}),N("ふたりは、公園のはしからはしまで全力で走った。おこボンの勝ち。でも、笑っていた。")]),
+      O("タオルと水筒を差し出して応援する",1,[s("……べ、別に頼んでないわよ。……でも、ありがと。",{fx:null})]),
+      O("わざと負けてあげる",0,[s("ちょっと！ 今のわざとでしょ！ 勝ち負けは、本気でやるから意味があるのよ！",{fx:"shake"}),s("……次は、ぜったい本気で来なさい。",{fx:"droop"})])
+    ),
+    N("お昼。ジムの休憩室で、おこボンが、リュックからプロテインバーとおにぎりを取り出した。",{bg:"room"}),
+    s("ほら、食べなさい。……このおにぎり、特製。辛いやつよ。",{fx:null}),
+    C(
+      O("ぱくっと食べて、「おいしい！」と笑う",2,[s("へえ……辛いの、いけるじゃない。見直したわ。",{fx:"happy"})]),
+      O("「ちょっと水ちょうだい」と涙目で食べる",1,[s("ふふっ、やっぱり。……でも、全部食べたのは認めてあげる。",{fx:null})]),
+      O("「辛いの苦手だから」と断る",0,[s("……そ。じゃあ、アタシが食べる。",{fx:"droop"})])
+    ),
+    N("夕方。おこボンが、ぼろぼろのノートを、そっと机に置いた。",{bg:"sunset"}),
+    s("……勝負の記録。かけっこも、じゃんけんも、早食いも。ぜんぶ書いてあるの。",{fx:null}),
+    C(
+      O("「ぜんぶ、ちゃんと書いてあるんだね」と読んでみる",2,[s("……ばかね。そんなに真剣に読まなくていいのに。……でも、うれしい。",{fx:"happy"})]),
+      O("「これからは、いっしょに書こう」と提案する",1,[s("……いっしょに？ ま、まあ、考えといてあげる。",{fx:null})]),
+      O("「負けた数も多いね」と言ってしまう",0,[s("う、うるさいわね！ 負けた数だけ、次に勝てるのよ！",{fx:"shake"})])
+    )
+  ]}
+ },
+ yellow:{
+  2:function(){return [
+    N("朝。公園で、にこボンが、音楽をかけてダンスの練習をしていた。",{bg:"clear",sprite:true,fx:null}),
+    s("あっ、{p}ちゃん！ ちょうどよかった、見ててくれる？ 新しい振りつけなんだ！",{fx:"jump"}),
+    C(
+      O("手拍子しながら、いっしょに踊る",2,[s("わあっ、うれしい！ 踊ると、やっぱりふたりのほうが楽しいね！",{fx:"happy"})]),
+      O("ベンチに座って、拍手を送る",1,[s("ありがとう！ 見てくれる人がいると、もっとがんばれるよ。",{fx:null})]),
+      O("スマホをいじりながら、ながめる",0,[s("……あ、うん。いそがしいのかな。ちょっとだけ、しずかになっちゃった。",{fx:"droop"})])
+    ),
+    N("お昼。にこボンのバイト先、カラオケ店。ふたりで、小さな部屋に入った。",{bg:"night"}),
+    s("ここね、わたしの第二のおうちなんだ！ さあ、デュエットしよう？",{fx:"jump"}),
+    C(
+      O("元気な曲を、全力で歌う",2,[s("すごーい！ 声、ぴったり合ってたよ！ ハモりたくなっちゃう！",{fx:"happy"})]),
+      O("にこボンの曲を、聞き役にまわる",1,[s("聞いてもらえるの、うれしいな。……でも、次はいっしょに歌おうね？",{fx:null})]),
+      O("歌わずに、ポテトばかり食べる",0,[s("あっ、わたしのポテト……。ふふっ、いいよ。でも、あとで歌ってね？",{fx:"droop"})])
+    ),
+    N("夕方。公園のベンチで、にこボンが、キラキラした小さなリボンを取り出した。",{bg:"sunset"}),
+    s("{p}ちゃん、これ、おそろいでつけない？ ……ひとりだと、ちょっとさびしかったから。",{fx:null}),
+    C(
+      O("「つける！」と、その場でつけてもらう",2,[s("わあ、似合ってる！ ……えへへ、うれしいな。ずっと、友だちでいようね。",{fx:"happy"})]),
+      O("「ありがとう、あとでつけるね」と受け取る",1,[s("うん、待ってるね。……約束だよ？",{fx:null})]),
+      O("「{ぼく|わたし}には似合わないよ」と断る",0,[s("そ、そっか……。……じゃあ、わたしがふたつ、持っておくね。",{fx:"droop"})])
+    )
+  ]}
+ },
+ blue:{
+  2:function(){return [
+    N("朝。みんなで暮らす大きな家のひょえボンの部屋に、そっと呼ばれた。ふわふわのクッションに囲まれて、毛布のかたまりがもぞもぞ動いている。",{bg:"room",sprite:true,fx:null}),
+    s("……おはよう、{p}。……来てくれて、ありがと。",{fx:null}),
+    s("ボンね、朝がいちばん、こわいの。きのうの夢が、まだ、ついてくる気がして……。",{fx:"droop"}),
+    C(
+      O("いっしょにおにぎりを作ろう、と誘う",2,[s("おにぎり……！ ボンも、作る……！",{fx:"happy"}),N("ふたりで、ちいさなおにぎりをにぎった。ひょえボンのは、ちょっとだけ、いびつだった。"),s("のり、まだこっち見てる……。でも、{p}といっしょなら、へいき。",{fx:"happy"})]),
+      O("クッションのとなりに、そっと座る",1,[s("……いっしょに、いてくれるの？ ……ありがと。",{fx:null})]),
+      O("カーテンを全開にして、朝日をあびせる",0,[s("ひょえっ！ まぶしい……！",{fx:"shake"}),s("ボン、とけちゃう……。",{fx:"droop"})])
+    ),
+    N("お昼。ひょえボンが、ひみつだよ、と言って、小さな箱を出してきた。",{bg:"room"}),
+    s("これね、こっそりやってる、手芸の道具。……だれにも、見せたこと、ないの。",{fx:null}),
+    N("箱の中には、犬のハンカチと、色とりどりの端切れと、縫いかけの小さな帽子が入っていた。"),
+    C(
+      O("ひとつずつ、ゆっくり見せてもらう",2,[s("この帽子はね、ぬいぐるみに、かぶせてあげるの。ちょっと、ななめだけど……。",{fx:"happy"}),s("……こんなにゆっくり聞いてくれる人、はじめて。",{fx:null})]),
+      O("「すごい、上手だね」とほめる",1,[s("えへへ……。ほめられると、うれしくて、ふにゃってなる。",{fx:"happy"})]),
+      O("「これ、ただの布切れじゃない？」と首をかしげる",0,[s("……ただの、布、かなあ……。",{fx:"droop"}),s("ボンには、とくべつ、なんだけど……。",{fx:"droop"})])
+    ),
+    N("夕方。帰りぎわ、ひょえボンが玄関で、{p}の袖をそっとつまんだ。小さなくつが、ちょこんとそろえてある。",{bg:"sunset"}),
+    s("あのね、{p}。……あした、また、来てくれる？",{fx:null}),
+    C(
+      O("「もちろん、また来るよ」と約束する",2,[s("……うん！ ぜったい、だよ。ボン、待ってる。",{fx:"happy"})]),
+      O("「たぶんね」とにっこり返す",1,[s("たぶん……。……うん、たぶん、でもうれしい。",{fx:null})]),
+      O("「どうしよっかな」とじらす",0,[s("……じゃあ、ボン、ずっと待ってる……。",{fx:"droop"})])
+    )
+  ]},
+  3:function(){return [
+    N("朝。雨あがりの空気の中、ひょえボンが、こけの森に連れてきてくれた。",{bg:"rain",sprite:true,fx:null}),
+    s("ここ、ボンが生まれたところなんだって。にじボンが、見つけて、連れてきてくれたの。",{fx:null}),
+    s("おぼえて、ないんだけどね。……でも、ここに来ると、しずかで、ちょっと安心する。",{fx:null}),
+    C(
+      O("だまって、いっしょに森の音を聞く",2,[N("しずくの落ちる音が、ぽとん、ぽとん、と聞こえる。"),s("……{p}がとなりだと、森も、こわくない。",{fx:"happy"})]),
+      O("「ひとりで、こわくなかった？」と聞く",1,[s("こわかった……かも。でも、にじボンが来てくれたから、だいじょうぶだったよ。",{fx:null})]),
+      O("「虫とかいそうだね」と見まわす",0,[s("ひょえっ！ いるの！？ ……い、いるかも……。",{fx:"shake"})])
+    ),
+    N("お昼。切りかぶに座って、ふたりでおにぎりを食べた。ひょえボンが、小さな声で、童謡を口ずさんでいる。",{bg:"clear"}),
+    s("ボーン！ ……いただきます。……この歌、すきなの。おうちのボンが、よく歌ってくれたから。",{fx:null}),
+    C(
+      O("いっしょに口ずさむ",2,[s("……！ 知ってるの？ うれしい……。ふたりで歌うと、森が、にぎやかになるね。",{fx:"happy"})]),
+      O("目をとじて、聞きほれる",1,[s("……はずかしい、けど、うれしい。",{fx:null})]),
+      O("「もっと元気な曲がいいな」と言う",0,[s("……そっか。……この歌は、ボンの、おまもりなんだけどな。",{fx:"droop"})])
+    ),
+    N("夕方。部屋にもどると、ひょえボンが、折りたたんだハンカチを、そっと差し出した。",{bg:"sunset"}),
+    s("これ、{p}に。……ボンが、ぬったの。ちょっと、ななめ、だけど。",{fx:null}),
+    C(
+      O("「ありがとう、大切にする」と受け取る",2,[s("……よかった。ほんとうに、うれしい。……ボン、また、作るね。",{fx:"happy"})]),
+      O("「使うのが、もったいないな」と眺める",1,[s("つかって、いいんだよ。……よごれたら、また作るから。",{fx:null})]),
+      O("「ちょっと形が……」と言いかける",0,[s("……う。ななめ、だもんね……。",{fx:"droop"})])
+    )
+  ]},
+  4:function(){return [
+    N("朝。大きな家の玄関で、ひょえボンが、ひとつずつ指さしながら確認していた。",{bg:"room",sprite:true,fx:null}),
+    s("ハンカチ、よし。おにぎり、よし。……{p}の分も、よし。",{fx:null}),
+    s("あっ、水筒が、ない……！ ……あった。ボンの頭の上。",{fx:"shake"}),
+    C(
+      O("「ひょえボンは、忘れ物の確認が上手だね」とほめる",2,[s("ほんとう？ ……それだけは、ボン、とくいなの。",{fx:"happy"})]),
+      O("いっしょに、もういちど確認する",1,[s("うん。ふたりで見ると、ぜったい、安心。",{fx:null})]),
+      O("「ほら、早く行くよ」と急かす",0,[s("あ、あと一回だけ……。……ごめんね、遅くて。",{fx:"droop"})])
+    )
+  ]}
+ },
+ green:{
+  2:function(){return [
+    N("朝。台所から、いいにおいがしてきた。もぐボンが、お味噌汁の鍋をかきまぜている。",{bg:"room",sprite:true,fx:null}),
+    s("あっ、{p}しゃ〜ん、いいところに〜！ お味噌汁の味見、してほしいんだよ〜。",{fx:"jump"}),
+    C(
+      O("ひと口飲んで、「おいしい！」と笑う",2,[s("よかった〜！ 朝のお味噌汁は、ボンの一日のはじまりなんだよ〜。",{fx:"happy"})]),
+      O("「もうちょっと濃いほうが好きかも」と素直に言う",1,[s("なるほど〜、メモメモ〜。{p}しゃんの好みに、ちょうどよくするよ〜。",{fx:null})]),
+      O("「朝はコーヒーだけでいいや」と言う",0,[s("えぇ〜！ 朝ごはん食べないと、一日、力が出ないんだよ〜？",{fx:"shake"}),s("……ちょっとだけでも、飲んでほしいなぁ〜。",{fx:"droop"})])
+    ),
+    N("お昼。共同農園。もぐボンのバイト先で、麦わら帽子をかぶって、トマトの前に立った。",{bg:"field"}),
+    s("ここのトマト、うちの自慢なんだよ〜。ひとつ、もいでみる〜？",{fx:null}),
+    C(
+      O("そっともいで、その場でかじる",2,[s("あま〜い、でしょ〜！ 土も、太陽も、みんなが育ててくれたんだよ〜。",{fx:"happy"})]),
+      O("もぎ方を教えてもらいながら、ていねいに収穫する",1,[s("そうそう、じょうず〜！ 手つき、いいよ〜。",{fx:null})]),
+      O("勢いよく引っこ抜いて、枝を折ってしまう",0,[s("あわわ〜、トマトの木が〜……！ ……だいじょうぶ、また実をつけてくれるよ〜。",{fx:"shake"})])
+    ),
+    N("夕方。もぐボンが、もいだ野菜を、大きなかめにぎゅっと漬けていた。",{bg:"sunset"}),
+    s("みんなでつけものにするんだよ〜。{p}しゃんも、ひとつ、いっしょにつけてくれる〜？",{fx:null}),
+    C(
+      O("「いっしょにやる！」と袖をまくる",2,[s("わ〜い！ あとで、みんなで食べようね〜。……ふふっ、いただきますが、楽しみ〜。",{fx:"happy"})]),
+      O("つけるのを見守りながら、おしゃべりする",1,[s("ふたりでおしゃべりしながらだと、野菜もおいしくなる気がするよ〜。",{fx:null})]),
+      O("「ごはんは買ったほうが早いよ」と言う",0,[s("う〜ん……。……待つ時間も、ごちそうなんだけどな〜。",{fx:"droop"})])
+    )
+  ]}
+ },
+ purple:{
+  2:function(){return [
+    N("朝。縁側で、ねむボンが、ひなたに丸まって寝ていた。……まだ、起きる気配がない。",{bg:"clear",sprite:true,fx:null}),
+    s("……すう……すう……。……ん……",{fx:null}),
+    C(
+      O("となりで静かに、起きるのを待つ",2,[N("しばらくして、ねむボンが、薄目を開けた。"),s("……ん……{p}……いたんだ……。……ありがと、待っててくれて……",{fx:"happy"})]),
+      O("そっとブランケットをかけ直してあげる",1,[s("……あったかい……。……ん……ありがと……",{fx:null})]),
+      O("「朝だよー！」と大声で起こす",0,[s("……ん……う……ん……。……うるさい……",{fx:"droop"}),s("……もうちょっと、しずかに……起こして……",{fx:null})])
+    ),
+    N("お昼。ねむボンが、ひなたぼっこの合間に、ノートを取り出した。夢の日記だ。",{bg:"clear"}),
+    s("……これ……夢、書いてるの……。……きのうは……空を、羊が歩いてた……",{fx:null}),
+    C(
+      O("「その続き、聞かせて」と聞いてみる",2,[s("……ん……。……ええと……羊がね……ホットミルクの川を……渡ってて……",{fx:"happy"}),s("……{p}に話すの……楽しい……",{fx:"happy"})]),
+      O("「夢の日記、いいね」とうなずく",1,[s("……ん……。……そう言われると……続き、書きたくなる……",{fx:null})]),
+      O("「それ、ただの寝言じゃない？」と笑う",0,[s("……そう……かな……。……ん……",{fx:"droop"})])
+    ),
+    N("夕方。バイト先の寝具屋さんで、ねむボンが、ふかふかの枕をすすめてくれた。",{bg:"sunset"}),
+    s("……これ……いちばん、ふわふわ……。……{p}にも……いい夢……見てほしい……",{fx:null}),
+    C(
+      O("枕に頭をのせて、「ふわふわ……」とうっとりする",2,[s("……ね……。……いっしょに、いい夢……見よう……",{fx:"happy"})]),
+      O("「ありがとう、考えておくね」と言う",1,[s("……ん……。……待ってる……",{fx:null})]),
+      O("「ふつうの枕でいいよ」と返す",0,[s("……ふわふわじゃ、ないと……ねむれないのに……",{fx:"droop"})])
+    )
+  ]}
+ },
+ pink:{
+  2:function(){return [
+    N("朝。こころ文庫の窓辺の席で、てれボンが、静かに本を読んでいた。司書のしおりボンが、遠くからやさしく見守っている。",{bg:"room",sprite:true,fx:null}),
+    s("……あ、{p}さん……。……おはよう、ございます……。……ここ、いちばん、落ち着く場所で……",{fx:null}),
+    C(
+      O("となりの席に座って、静かに本を開く",2,[s("……ふたりで、静かに……本を読むの、夢だったんです……。……うれしい……",{fx:"happy"})]),
+      O("小声で「おすすめの本はある？」と聞く",1,[s("……あの……これを……。……わ、私の、すきな本です……",{fx:null})]),
+      O("本棚の前で、大きな声でおしゃべりする",0,[s("……あ、あの……ここは、静かに……。……す、すみません……",{fx:"shake"})])
+    ),
+    N("お昼。こころ文庫の外のベンチ。てれボンが、ノートを、ぎゅっと抱きしめていた。",{bg:"clear"}),
+    s("……あの……詩を、書いてるんです……。……だれにも、見せたこと、なくて……",{fx:null}),
+    C(
+      O("「よかったら、聞かせてほしいな」とやさしく言う",2,[s("……え……い、いいんですか……？ ……では、ひとつだけ……",{fx:null}),s("……『ひだまりに ことばをおいて きみをまつ』……。……こんな、感じで……",{fx:"happy"})]),
+      O("「いつか見せてね」と待つ",1,[s("……はい……。……いつか、きっと……",{fx:null})]),
+      O("「ちょっと見せて」とノートをのぞきこむ",0,[s("あっ……！ ……す、すみません……はずかしくて……",{fx:"shake"}),s("……じろじろ、見られると……その……",{fx:"droop"})])
+    ),
+    N("夕方。空が、うす紫に染まってきた。てれボンが、空を見上げている。",{bg:"sunset"}),
+    s("……冬の星空が、いちばん好きなんですけど……。……夕方の、この色も……好きです……",{fx:null}),
+    C(
+      O("「いっしょに見られて、うれしい」と言う",2,[s("……わ、私も、です……。……{p}さんと見る空は……ちがって見えます……",{fx:"happy"})]),
+      O("だまって、いっしょに空を見上げる",1,[s("……ありがとう、ございます……。……静かで、いいですね……",{fx:null})]),
+      O("「早く帰ろうよ、寒いし」と言う",0,[s("……あ、はい……。……すみません……",{fx:"droop"})])
+    )
+  ]}
+ },
+ rainbow:{
+  2:function(){return [
+    N("朝。博物館の入口。にじボンが、名札をつけて、背筋をぴんと伸ばして立っていた。",{bg:"room",sprite:true,fx:null}),
+    s("おお、{p}。ちょうどよい。本日の館内アナウンスの練習に付き合ってくれ。……こほん。",{fx:null}),
+    C(
+      O("「おお、いい声だね」と拍手する",2,[s("ふふ、そうであろう。我輩の声は、館内によく響くのだ。",{fx:"happy"})]),
+      O("「もうちょっとゆっくりのほうが聞きやすいかも」と助言する",1,[s("む……。なるほど、一理あるな。次は、間をとってみようぞ。",{fx:null})]),
+      O("「ふふっ、館長みたい」と茶化す",0,[s("なっ……！ 我輩は、あくまでバイトであるぞ。……名誉あるバイトだがな。",{fx:"shake"})])
+    ),
+    N("お昼。休憩室。にじボンが、大事そうに、柿をひとつ、取り出した。",{bg:"room"}),
+    s("これは、我輩のいちばんの好物でな。……ひと口、分けてやってもよいぞ。",{fx:null}),
+    C(
+      O("ありがたくいただく",2,[s("どうだ、甘かろう？ 柿とは、実にすばらしい果実である。",{fx:"happy"})]),
+      O("「いいの？ ありがとう」と遠慮がちにいただく",1,[s("遠慮はいらぬ。……ふむ、お主は、礼儀をわきまえておるな。",{fx:null})]),
+      O("「柿より、おにぎりがいいな」と言う",0,[s("ぬう……。お主、柿の良さを知らぬとは、まことに惜しいぞ。",{fx:"droop"})])
+    ),
+    N("夕方。雨あがりの町。にじボンが、空の一点を、じっと見つめていた。",{bg:"rain"}),
+    s("……梅雨の雨あがりの空は、格別であるな。……見よ、{p}。",{fx:null}),
+    N("雲のすきまから、うすい虹が、そっとかかっていた。"),
+    C(
+      O("「きれいだね。いっしょに見られてよかった」と言う",2,[s("……うむ。我輩も、そう思うぞ。……ひとりで見る虹も悪くないが、ふたりのほうが、よいな。",{fx:"happy"})]),
+      O("だまって、ならんで虹を見上げる",1,[s("……それでよい。言葉が要らぬときも、あるものだ。",{fx:null})]),
+      O("「虹って、天気のせいでしょ」と言う",0,[s("む……。それは、そうなのだが……。……風情というものがだな……。",{fx:"droop"})])
+    )
+  ]}
+ }
+};
+
+/* 3日目・4日目（ひょえ以外の6人） */
+DAYX.red[3]=function(){return [
+  N("朝。ジムのバイトの日。おこボンが、マットの上で腹筋をしながら、{p}をちらりと見た。",{bg:"room",sprite:true,fx:null}),
+  s("ちょうどいいわ。腹筋勝負、受けて立ちなさいよ。……負けたら、ジュースおごりだからね。",{fx:null}),
+  C(
+    O("「いいよ、やろう！」と寝ころぶ",2,[N("二人とも、ぷるぷるしながら、最後まで数えきった。"),s("……引き分け。あんた、なかなかやるじゃない。",{fx:"happy"})]),
+    O("数を数える係を引き受ける",1,[s("……ま、審判がいるのも悪くないわね。ちゃんと数えなさいよ！",{fx:null})]),
+    O("「今日はやめとく」と寝ころんだまま断る",0,[s("はあ？ 勝負から逃げるわけ？ ……ふん、つまんない。",{fx:"droop"})])
+  ),
+  N("お昼。おわけっこの日。もぐボンが、大きなおにぎりを、近くにいたおこボンに差し出した。",{bg:"clear"}),
+  s("……もぐ。そのおにぎり、アタシの辛いやつより大きいじゃない。勝負よ！ どっちが先に食べ終わるか！",{fx:"shake"}),
+  C(
+    O("「ゆっくり味わって食べようよ」と間に入る",2,[s("……はいはい。分かったわよ。……アタシだって、おいしく食べたいのよ。",{fx:null}),N("おわけっこのおにぎりは、ふたりで仲よく、半分こになった。")]),
+    O("審判をして、「よーい、どん」と合図する",1,[N("もぐボンが、ゆっくり食べて、おこボンが、むせた。"),s("げほっ！ ……もぐ、あんた、ほんとにマイペースね……！",{fx:"shake"})]),
+    O("「食べ物でケンカしちゃだめだよ」と叱る",0,[s("……べ、別にケンカしてないわよ！ ……ふん。",{fx:"droop"})])
+  ),
+  N("夕方。勝負に負けたおこボンが、公園のベンチで、ひとり、うつむいていた。",{bg:"sunset"}),
+  s("……しょボン。……アタシ、ほんとは、負けると、すごく悔しいの。……笑わないでよ。",{fx:"droop"}),
+  C(
+    O("「悔しいのは、本気だったからだよ」と言う",2,[s("……そ、そうよ。本気だったのよ。……あんたに言われると、なんか、ほっとするわね。",{fx:"happy"})]),
+    O("だまって、水筒を差し出す",1,[s("……ありがと。……べ、別に、泣いてないわよ。",{fx:null})]),
+    O("「次はきっと勝てるよ」と笑ってごまかす",0,[s("……軽く言わないでよ。……でも、まあ、ありがと。",{fx:"droop"})])
+  )
+]};
+DAYX.red[4]=function(){return [
+  N("朝。公園の入口で、おこボンが、タオルと水筒を、ふたつ持って待っていた。",{bg:"clear",sprite:true,fx:null}),
+  s("……あんたの分。べ、別に、あんたのために用意したんじゃないんだからね。余ってただけよ。",{fx:null}),
+  C(
+    O("「ありがとう」と受け取って、すぐ使う",2,[s("……ふん。……そうやって、素直に受け取るのが、あんたのいいとこよ。",{fx:"happy"})]),
+    O("「自分のがあるけど、ありがたくもらうね」と言う",1,[s("……最初からそう言えばいいのよ。",{fx:null})]),
+    O("「重いから、いらないよ」と返す",0,[s("……っ！ あっそ！ じゃあアタシが両方使うわよ！",{fx:"shake"})])
+  )
+]};
+DAYX.yellow[3]=function(){return [
+  N("朝。公園に行くと、おこボンとひょえボンが、気まずそうに、ベンチのはしとはしに座っていた。",{bg:"clear",sprite:true,fx:null}),
+  s("あっ、{p}ちゃん……。ちょっと、ふたりが、ケンカみたいで……。わたし、仲直り、手伝いたいんだけど……。",{fx:"droop"}),
+  C(
+    O("「いっしょに、間に入ろう」と声をかける",2,[s("ほんと！？ ありがとう！ じゃあ、わたしがおこちゃんに、{p}ちゃんがひょえさんに、お話ししてみよっか。",{fx:"happy"})]),
+    O("にこボンを、見守る",1,[s("……うん、がんばる！ 見ててね。",{fx:null})]),
+    O("「ほっときなよ、そのうち直るよ」と言う",0,[s("……そう、かな。……でも、ほっとけないんだ、わたし。",{fx:"droop"})])
+  ),
+  N("お昼。にこボンが、ポテトをひとつずつ、おこボンとひょえボンに分けて、にっこり笑った。",{bg:"clear"}),
+  s("ほら、おそろいのポテトだよ。一緒に食べたら、ケンカも、おなかいっぱいで、忘れちゃうよ！",{fx:"jump"}),
+  C(
+    O("「ポテト、おいしいね」と、みんなにおかわりを配る",2,[N("おこボンが、ぶすっとしながら、ポテトをほおばった。ひょえボンが、小さく、ほほえんだ。"),s("ふふっ、仲直り、できたかな？ ありがとう、{p}ちゃん！",{fx:"happy"})]),
+    O("となりで、にこにこ笑ってうなずく",1,[s("{p}ちゃんが笑ってると、わたしも、うれしいな。",{fx:null})]),
+    O("ポテトを全部ひとりで食べる",0,[s("あーっ！ わたしの分まで……！ ……ふふ、いいよ。おなかいっぱいなら、それでいい。",{fx:"droop"})])
+  ),
+  N("夕方。ふたりが帰ったあと、にこボンが、ひとりで、空をながめていた。",{bg:"sunset"}),
+  s("……わたし、誰とでもすぐ友だちになれるの。……でも、だからね、特別に思ってもらうのって、ちょっと、むずかしいなって、思うんだ。",{fx:null}),
+  C(
+    O("「にこボンは、わたしにとって特別だよ」と言う",2,[s("……ほんと？ ……うれしい。じゃあ、わたしも、{p}ちゃんは、特別だよ！",{fx:"happy"})]),
+    O("「みんな、にこボンが大好きだよ」と励ます",1,[s("……ありがとう。……でも、ちょっとだけ、{p}ちゃんの言葉で、聞きたかったな。",{fx:null})]),
+    O("「そんなこと、ないでしょ」と流す",0,[s("……うん、そうだね。……そうだよね。",{fx:"droop"})])
+  )
+]};
+DAYX.yellow[4]=function(){return [
+  N("朝。公園のステージで、にこボンが、歌詞のノートを抱えて、{p}を呼んだ。",{bg:"clear",sprite:true,fx:null}),
+  s("あのね、新しい歌、作ったの。……まだ、だれにも聞かせてないんだ。{p}ちゃんに、いちばんに聞いてほしくて。",{fx:null}),
+  C(
+    O("目をつぶって、じっくり聞く",2,[s("……ありがとう。……この歌ね、{p}ちゃんの笑顔を思いながら、書いたんだ。",{fx:"happy"})]),
+    O("手拍子しながら、聞く",1,[s("えへへ、いいね！ 手拍子が合うと、歌も、のってくるよ！",{fx:"jump"})]),
+    O("スマホを見ながら、聞き流す",0,[s("……あ。うん、ごめんね。……また、今度ね。",{fx:"droop"})])
+  )
+]};
+DAYX.green[3]=function(){return [
+  N("朝。共同農園で、もぐボンが、昨日のつけものを、かめから取り出していた。",{bg:"field",sprite:true,fx:null}),
+  s("{p}しゃ〜ん、いいところに〜！ つけもの、ちょうどいい漬かり具合なんだよ〜。味見してみて〜！",{fx:"jump"}),
+  C(
+    O("ぱくっと食べて、「おいしい！」と笑う",2,[s("やった〜！ ふたりでつけたからだよ〜。……うれしいなぁ〜。",{fx:"happy"})]),
+    O("「もう少し、漬けたほうがいいかも」と助言する",1,[s("なるほど〜。……じゃあ、あと一日、待ってみよう〜。",{fx:null})]),
+    O("「おなかいっぱいだから、いらない」と断る",0,[s("えぇ〜！ ……そっか〜。……あとで、食べてね〜。",{fx:"droop"})])
+  ),
+  N("お昼。町のやおもぐ。店先のごまの前で、店主のかぶボンが、もぐボンにしゃべりかけていた。",{bg:"clear"}),
+  s("あっ、かぶボンしゃん〜、こんにちは〜！ 今日は、{p}しゃんと、お買い物に来たんだよ〜。",{fx:null}),
+  C(
+    O("かぶボンと、にこやかにあいさつする",2,[N("かぶボンが、うれしそうに、おまけのごまを袋に入れてくれた。"),s("わ〜い、おまけだ〜！ {p}しゃんのおかげだよ〜。",{fx:"happy"})]),
+    O("もぐボンの後ろで、買い物かごを持つ",1,[s("ありがと〜。重たいかごも、ふたりなら、軽いね〜。",{fx:null})]),
+    O("お店に入らず、外でスマホをいじる",0,[s("……{p}しゃん、お買い物、あんまり好きじゃなかったかな〜。",{fx:"droop"})])
+  ),
+  N("夕方。みんなの居間。ちゃぶ台に、もぐボンの手料理が、ずらりと並んだ。",{bg:"room"}),
+  s("さぁ、みんなで、いただきますの時間だよ〜。声をそろえて、せ〜の〜。",{fx:"jump"}),
+  C(
+    O("みんなと声をそろえて、「ボーン！ いただきます！」",2,[N("ちゃぶ台のまわりに、元気な声がひびいた。"),s("ふふっ、これが、いちばんのごちそうなんだよ〜。",{fx:"happy"})]),
+    O("小さな声で、「いただきます」と言う",1,[s("うんうん、ちゃんと言えたね〜。",{fx:null})]),
+    O("だまって、先に食べはじめる",0,[s("あっ……。……ま、まあ、おいしく食べてくれたら、いいんだけどね〜……。",{fx:"droop"})])
+  )
+]};
+DAYX.green[4]=function(){return [
+  N("朝。台所で、もぐボンが、ふたつのお弁当箱を、ていねいに包んでいた。",{bg:"room",sprite:true,fx:null}),
+  s("できたよ〜。{p}しゃんの分〜。……今日だけは、特別な具を、入れたんだよ〜。",{fx:null}),
+  C(
+    O("「ありがとう、楽しみ！」と大事に受け取る",2,[s("うれしいなぁ〜。……ね、ちゃんと、あったかいうちに食べてね〜。",{fx:"happy"})]),
+    O("「何が入ってるの？」とのぞきこむ",1,[s("ひみつだよ〜。お昼になったら、あけてみてね〜。",{fx:null})]),
+    O("「お弁当より、ラーメンがいい」と言う",0,[s("……う〜ん。……お弁当も、食べてほしいなぁ〜。",{fx:"droop"})])
+  )
+]};
+DAYX.purple[3]=function(){return [
+  N("朝。縁側。春のぽかぽかしたひなたに、ねむボンが、丸まっていた。",{bg:"clear",sprite:true,fx:null}),
+  s("……ん……{p}……。……ここ、ひなた……あったかい……。……となり、すわって……",{fx:null}),
+  C(
+    O("となりに座って、いっしょにひなたぼっこする",2,[N("ふたりで、縁側に座って、ぽかぽかと、ひなたを浴びた。"),s("……ん……。……いっしょに、いると……もっと、あったかい……",{fx:"happy"})]),
+    O("となりで、本を読む",1,[s("……ん……。……じゃましないで……いてくれて……ありがと……",{fx:null})]),
+    O("「動かないと、体がなまるよ」と引っぱる",0,[s("……ん……。……ひなた、のがした……",{fx:"droop"})])
+  ),
+  N("お昼。ねむボンが、夢の日記を開いて、{p}に見せてくれた。",{bg:"clear"}),
+  s("……これ……きのうの夢……。……{p}が、出てきた……。……いっしょに、雲の上で……ねてた……",{fx:null}),
+  C(
+    O("「夢でも、いっしょだったんだね」と笑う",2,[s("……ん……。……うれしい。……また、同じ夢……見たい……",{fx:"happy"})]),
+    O("「どんな雲だった？」と聞く",1,[s("……ふわふわ……。……ミルクの、においがした……",{fx:null})]),
+    O("「夢の中でも、昼寝してたの？」とからかう",0,[s("……ん……。……だって、ねむ、だもん……",{fx:"droop"})])
+  ),
+  N("夕方。ねむボンが、台所で、ホットミルクをいれてくれた。",{bg:"sunset"}),
+  s("……できた……。……{p}の分も……。……あつすぎない、ほう……",{fx:null}),
+  C(
+    O("ふうふうして、ゆっくり飲む",2,[s("……ん……。……よかった……。……いっしょに、のむと……おいしい……",{fx:"happy"})]),
+    O("「あったかいね」とカップを両手で包む",1,[s("……ん……。……ふわふわ、する……",{fx:null})]),
+    O("「コーヒーのほうがいいな」と言う",0,[s("……ん……。……ミルク、すき……なんだけど……",{fx:"droop"})])
+  )
+]};
+DAYX.purple[4]=function(){return [
+  N("朝。ねむボンが、めずらしく、玄関でちゃんと立って、{p}を待っていた。",{bg:"room",sprite:true,fx:null}),
+  s("……おはよう……。……きょうは、ちゃんと……起きた……。……{p}と……いっしょに、いたくて……",{fx:null}),
+  C(
+    O("「早起きだね、すごい」とほめる",2,[s("……ん……。……ほめられると……もっと、がんばれる……ねむい、けど……",{fx:"happy"})]),
+    O("「雪でも降るかな」と空を見上げる",1,[s("……ふふ……。……降らない……と思う……",{fx:null})]),
+    O("「寝ぼけてない？」とのぞきこむ",0,[s("……起きてる……。……たぶん……",{fx:"droop"})])
+  )
+]};
+DAYX.pink[3]=function(){return [
+  N("朝。こころ文庫。てれボンが、司書のしおりボンに、小さく会釈をして、一冊の詩集を借りてきた。",{bg:"room",sprite:true,fx:null}),
+  s("あ、あの……この本、{p}さんと……い、いっしょに読みたくて……。……ふたつ借りるのも、考えたんですけど……",{fx:null}),
+  C(
+    O("「いっしょに読もう」と、となりに座る",2,[s("……はい……！ ……ページを、めくるときは……お、お声がけします……",{fx:"happy"})]),
+    O("「あとで貸して」とやさしく言う",1,[s("……はい……。……お待ち、しています……",{fx:null})]),
+    O("「ぼくは本を読むの、苦手なんだ」と言う",0,[s("……そ、そうですか……。……す、すみません……",{fx:"droop"})])
+  ),
+  N("お昼。ベンチで、てれボンが、ノートを開いた。ふたりの詩を、一節ずつ書き足していく遊びだ。",{bg:"clear"}),
+  s("……私が、一行書くので……{p}さんが、つぎの一行を……。……へ、下手でも、いいんです……",{fx:null}),
+  C(
+    O("素直な気持ちを、一行書く",2,[N("ふたりの一行が、ひとつの詩になった。"),s("……素敵です……。……これ、宝物に……してもいいですか……",{fx:"happy"})]),
+    O("てれボンの一行に、そっと続ける",1,[s("……ありがとうございます……。……続きが、つながって……うれしい……",{fx:null})]),
+    O("「むずかしいから、パスしていい？」と言う",0,[s("……あ、はい……。……ごめんなさい……ご無理を……",{fx:"droop"})])
+  ),
+  N("夕方。窓の外が、うす暗くなってきた。てれボンが、ふと、立ち上がった。",{bg:"sunset"}),
+  s("……星が、出てきたら……ほしみ台に、行きませんか……。……冬じゃ、なくても……星は、きれいなので……",{fx:null}),
+  C(
+    O("「行きたい、いっしょに見よう」と言う",2,[s("……はい……。……うれしい……です……",{fx:"happy"})]),
+    O("「寒くない？ 上着、持っていこうか」と気づかう",1,[s("……あ……やさしい、ですね……。……ありがとうございます……",{fx:null})]),
+    O("「今日は疲れたから、また今度」と言う",0,[s("……あ、はい……。……また、お誘いしますね……",{fx:"droop"})])
+  )
+]};
+DAYX.pink[4]=function(){return [
+  N("朝。てれボンが、こころ文庫の前で、ひとり、便箋を握りしめて立っていた。",{bg:"clear",sprite:true,fx:null}),
+  s("……あ、あの……{p}さん……。……い、いえ、なんでも……ない、です……。……でも、あの……",{fx:"shake"}),
+  C(
+    O("「ゆっくりでいいよ、待ってるから」と言う",2,[s("……ありがとう、ございます……。……もうすこしだけ……心の、準備を……",{fx:"happy"})]),
+    O("だまって、となりに立つ",1,[s("……はい……。……いてくれるだけで、心強い、です……",{fx:null})]),
+    O("「早く言ってよ」とせかす",0,[s("……っ！ ご、ごめんなさい……。……う、うまく、言えなくて……",{fx:"droop"})])
+  )
+]};
+DAYX.rainbow[3]=function(){return [
+  N("朝。博物館。にじボンが、来館者のボンたちを前に、咳払いをひとつして、展示の説明をはじめた。",{bg:"room",sprite:true,fx:null}),
+  s("……であるからして、この展示は、ボン界の歩みを、順に記したものである。……む、{p}、傍らで見ておれ。",{fx:null}),
+  C(
+    O("「かっこいい解説だね」と小声で言う",2,[s("……ふっ。そうであろう。ガイドの腕は、日々磨いておるのでな。",{fx:"happy"})]),
+    O("メモを取りながら、うなずく",1,[s("ほう、熱心だな。……感心感心。",{fx:null})]),
+    O("あくびをしてしまう",0,[s("……む。退屈であったか。……少々、長かったかもしれぬな。",{fx:"droop"})])
+  ),
+  N("お昼。休憩室。にじボンが、ノートを開いて、ひそひそ声で、{p}に話しかけてきた。",{bg:"room"}),
+  s("……ここだけの話だぞ。我輩は、ボンたちの観察が趣味でな。おこボンは、今朝も頬をふくらませておった。……ふふ。",{fx:null}),
+  C(
+    O("「にじボンは、みんなのことをよく見てるんだね」と言う",2,[s("……うむ。よく見ておるからこそ、お主のよさにも、気づいたのだ。",{fx:"happy"})]),
+    O("「ほかには？」と、ひそひそ話に乗る",1,[s("ほう、乗り気だな。……では、にこボンの話でもしようか。",{fx:null})]),
+    O("「悪趣味だよ」と笑う",0,[s("……悪趣味ではない。観察であるぞ。",{fx:"droop"})])
+  ),
+  N("夕方。にじボンが、窓辺に、干し柿をいくつもつるしていた。",{bg:"sunset"}),
+  s("干し柿であるぞ。時間をかけて待つ味わいは、実に格別だ。……この町のことは、我輩がいちばんよく知っておるが、柿の甘さだけは、いつも新しい発見がある。",{fx:null}),
+  C(
+    O("「いっしょに待とうよ」と言う",2,[s("……うむ。ふたりで待てば、待つ時間も、悪くないものだ。",{fx:"happy"})]),
+    O("ひとつ、味見をさせてもらう",1,[s("む、まだ早いぞ。……だが、よかろう。ほんのひと口だけだ。",{fx:null})]),
+    O("「干し柿より、お菓子がいいな」と言う",0,[s("……お主、柿の奥深さを、まだ知らぬとみえる。",{fx:"droop"})])
+  )
+]};
+DAYX.rainbow[4]=function(){return [
+  N("朝。博物館の入口。にじボンが、いつもより少し早く、{p}を待っていた。",{bg:"clear",sprite:true,fx:null}),
+  s("……来たか。……実はな、{p+}に、聞いてほしい話が、あるのだ。……今日は、いつもの口調を、少しだけ、ゆるめようと思う。",{fx:null}),
+  C(
+    O("「聞かせて、にじボンの話が聞きたいな」と言う",2,[s("……ありがとう。……我輩とて、緊張くらいは、するのだぞ。",{fx:"happy"})]),
+    O("「いつもの口調のほうが、にじボンらしいよ」と言う",1,[s("……ふむ。……そう言われると、悪い気はせぬな。",{fx:null})]),
+    O("「話って、長いの？」と聞く",0,[s("……む。……長くは、ならぬように、努めよう。",{fx:"droop"})])
+  )
+]};
+function dayExtra(c,n){var m=DAYX[c.id];return(m&&m[n])?m[n]():[]}
 function addDate(q,c){
+  q.unshift({t:"day",n:1,title:"であい"});
   if(!DATE[c.id])return q;
   addEvents(q,c);
   var B=bounds(q); if(B.length<5)return q;
   var n=B.length, ix=[Math.floor(n/2),Math.floor(n*3/4),Math.floor(n*7/8)];
   if(ix[1]<=ix[0])ix[1]=ix[0]+1; if(ix[2]<=ix[1])ix[2]=ix[1]+1; if(ix[2]>=n)return q;
   var p1=B[ix[0]],p2=B[ix[1]],p3=B[ix[2]];
-  if(DATE3[c.id])Array.prototype.splice.apply(q,[p3,0].concat(dateBlock3(c)));
-  Array.prototype.splice.apply(q,[p2,0].concat(dateBlock(c,["a","c","h","o"],"また、おやすみの日がやってきた。今度は{p}が行き先を決める番だ。")));
-  Array.prototype.splice.apply(q,[p1,0].concat(dateBlock(c,["f","s","l","p"],"おやすみの日。"+c.name+"と、どこかへ出かけることになった。")));
+  if(DATE3[c.id])Array.prototype.splice.apply(q,[p3,0,{t:"day",n:4,title:"いちばん大切な日"}].concat(dayExtra(c,4)).concat(dateBlock3(c)));
+  Array.prototype.splice.apply(q,[p2,0,{t:"day",n:3,title:"ふたたび、おやすみの日"}].concat(dayExtra(c,3)).concat(dateBlock(c,["a","c","h","o"],"また、おやすみの日がやってきた。今度は{p}が行き先を決める番だ。")));
+  var Bl=bounds(q); if(Bl.length)Array.prototype.splice.apply(q,[Bl[Bl.length-1],0].concat(nightBlock(c)));
+  Array.prototype.splice.apply(q,[p1,0,{t:"day",n:2,title:"おやすみの日"}].concat(dayExtra(c,2)).concat(dateBlock(c,["f","s","l","p"],"おやすみの日。"+c.name+"と、どこかへ出かけることになった。")));
   return q;
 }
 function addEvents(q,c){
@@ -1694,10 +2294,10 @@ function setGender(g){
   for(var i=0;i<bs.length;i++)bs[i].onclick=function(){setGender(this.getAttribute("data-g"));beep(700,.06)};})();
 
 function start(){
-  pts=0; day=1; var rep=(seen[CUR.id+"_love"]||seen[CUR.id+"_special"])?2:0; pts=rep; hearts(); if(rep)setTimeout(function(){toast("2周目ボーナス ♡+2")},400);
+  lastStg=-1; pts=0; day=1; var rep=(seen[CUR.id+"_love"]||seen[CUR.id+"_special"])?2:0; pts=rep; hearts(); if(rep)setTimeout(function(){toast("2周目ボーナス ♡+2")},400);
   $("sEnd").classList.remove("show");
   setPose(0);
-  F={}; strikes=0; day=1; LOG=[]; HIST=[]; LASTCH=null; setAuto(false); queue=addDate(decorate(CUR.script(),CUR),CUR); hearts(); busy=false;
+  lastStg=-1; F={}; strikes=0; day=1; LOG=[]; HIST=[]; LASTCH=null; setAuto(false); queue=addDate(decorate(CUR.script(),CUR),CUR); hearts(); busy=false;
   $("win").classList.remove("show"); $("choices").classList.remove("show");
   step();
 }
@@ -1791,7 +2391,7 @@ function doLoad(n){
   $("app").style.setProperty("--acc",c.acc); $("app").style.setProperty("--accfg",c.fg); applyFont(c);
   hideScreens();
   setBg(s.bg||"neutral"); $("sprite").classList.toggle("show",!!s.spr); setPose(s.pose||0);
-  hearts(); $("win").classList.remove("show"); $("choices").classList.remove("show"); $("choices").innerHTML="";
+  lastStg=-1; hearts(); $("win").classList.remove("show"); $("choices").classList.remove("show"); $("choices").innerHTML="";
   queue=[s.node].concat(s.queue||[]); busy=false; beep(660,.08); step();
 }
 function toTitle(){
@@ -1812,7 +2412,7 @@ function hintFor(c,k){
   else if(k==="friend")h="想いは育ったが、あと一歩であった者に訪れる結末だ。あるいは、告白の席で『今のまま』を選んだ者にもな。……友とは、よいものである。";
   else if(k==="sad")h="想いがほとんど育たぬまま、物語が終わりを迎えると、この結末に至る。"+c.name+"の苦手を重ねたり、そっけなくしすぎたりするでないぞ。";
   else if(k==="leave")h=c.name+"を、何度も怒らせたり、がっかりさせたりしてはならぬ。重なれば、背を向けて去ってしまうのである。苦手なことは続けぬのが肝要だ。";
-  else if(k==="special")h="ふたつの特別な答えが、物語のどこかに、ひっそりと隠れておる。どちらも見つけて選んだうえで、想いも十分に育てば……ふふ、特別な結末が待っておるぞ。"+c.name+"の心をつかむ答えを探してみよ。";
+  else if(k==="special")h="ふたつの特別な答えが、物語のどこかに、ひっそりと隠れておる。……ひょえボンだけは、さらにもうひとつ、こわがる夜に、ちゃんと寄り添ってやる答えも要るぞ。すべて見つけて選んだうえで、想いも十分に育てば……ふふ、特別な結末が待っておるぞ。"+c.name+"の心をつかむ答えを探してみよ。";
   return "<small>🌈 にじボンのひそひそ話</small><br>"+h+(own?"<br><small>"+own+"</small>":"");
 }
 function buildGallery(){
@@ -1847,7 +2447,7 @@ var TOKT=[
 {id:"f5",u:function(){return true},h:"",x:"BonTokとは何かと問われた。短い物語を、短く載せる場所だ。長くなる者は我輩のことであるが。",g:["BonTok","文豪の短文"]}];
 var OBS={red:["おこボン","頬をふくらませる速度、日々上昇中。先日は賞状を額に入れておった。怒りの数だけ、勝負の数がある。","ちょっと！ 勝手に載せないでよ！"],
 yellow:["にこボン","出会って三秒で友になる才。我輩は三日かかった。ポテトを分け与える際の笑顔は、国宝に値する。","えへへ、ポテトあげるよっ！"],
-blue:["ひょえボン","雷の日は三日前から怯えておる。だが、怖がりながらも前へ進む足を、人は勇気と呼ぶ。","あわわ……ほめられた……？"],
+blue:["ひょえボン","雷の日は三日前から怯えておる。だが、怖がりながらも前へ進む足を、人は勇気と呼ぶ。","ひょえ……ほめられた……？"],
 green:["もぐボン","朝から晩まで、何かを食しておる。されど、食べる者の幸福そうな顔こそ、世界の平和の最小単位であろう。","もぐもぐ……ありがとう〜！"],
 purple:["ねむボン","歩きながら寝る達人。夢の中の我輩は、なぜかいつもミルクを運んでおるらしい。どういう役回りか。","……すやぁ……"],
 pink:["てれボン","頬の赤みは、その日の勇気の目盛りである。物陰で詩を綴るその筆致、我輩は嫌いではない。","み、見てたんですかぁ……っ！"],
@@ -1896,7 +2496,7 @@ function sea(k){return seasonKey()===k}
 [
 ["f6",0,"","よく聞けい！ 朝いちばんの紅茶は、人生の第一章である。ミルクを先に入れるか後に入れるか……我輩は、気分で決める。うむ！",["朝","文豪の日常"]],
 ["f7",0,"","本日の我輩の運勢は「大吉」であった。ただし、ラッキーアイテムが「万馬券」と出た。……ふむ、これは暗示であろうか。我輩、買わぬがな。わっはっは！",["占い","大吉"]],
-["f8",0,"","おやつの時間を告ぐ。虹色のペロペロキャンディは、舐め終わるまでが物語である。途中でかじるな。味わえ。",["おやつ","文豪のこだわり"]],
+["f8",0,"","おやつの時間を告ぐ。柿は、皮をむき終えるまでが物語である。途中でかじるな。味わえ。",["おやつ","文豪のこだわり"]],
 ["f9",0,"","夜更けに筆を執ると、なぜか腹が減る。これは創作の代償であろうか。……いや、ただの夜食の誘惑である。ボーン！",["夜食","筆が進まぬ"]],
 ["f10",0,"","ボンたちの会話を聞いておると、我輩の名言が埋もれてしまう。そこで一計を案じた。名言は、声を大きくして言うことにした。よく聞けい！",["名言","作戦"]],
 ["f11",0,"","お主よ、「素」とは何かと問われれば、我輩は答える。……たまに出るやつである。出ているときは、見て見ぬふりをするのが礼儀であるぞ。",["素","お願い"]],
@@ -1965,6 +2565,52 @@ function tokStop(){ try{ if(tokAu)tokAu.pause() }catch(e){} if(bgmOn)bgmSet(want
 $("btnTok").onclick=function(){beep(700,.06);buildTok();tokPlay();hideScreens();$("sTok").classList.add("show");$("sTok").scrollTop=0};
 $("tokBack").onclick=function(){beep(600,.05);tokStop();$("sTok").classList.remove("show");$("sTitle").classList.add("show");tokBadge()};
 tokBadge();
+function buildRecall(){
+  var box=$("recList"); box.innerHTML=""; $("recRead").style.display="none"; var any=false;
+  CHARS.forEach(function(c){
+    var ks=Object.keys(SCNS).filter(function(k){return SCNS[k].id===c.id}); if(!ks.length)return; any=true;
+    var h=document.createElement("b"); h.textContent=c.name+"（"+ks.length+"場面）"; box.appendChild(h);
+    ks.sort(function(a,b){return SCNS[a].day-SCNS[b].day});
+    ks.forEach(function(k){var s=SCNS[k],b=document.createElement("button"); b.type="button"; b.textContent=s.day+"日目　"+s.title+"…";
+      b.onclick=function(){beep(700,.05);var r=$("recRead");r.innerHTML="";s.lines.forEach(function(l){var p=document.createElement("p");if(l[0]){var i=document.createElement("i");i.textContent=l[0]+"：";p.appendChild(i)}p.appendChild(document.createTextNode(l[1]));r.appendChild(p)});r.style.display="block";r.scrollTop=0;r.scrollIntoView({block:"nearest"})};
+      box.appendChild(b)});
+  });
+  if(!any){var e=document.createElement("div");e.textContent="まだ場面がないよ。遊ぶと、ここにたまっていくよ。";box.appendChild(e)}
+}
+
+/* ---------- 実績 ---------- */
+var ACH=[
+ ["first","はじめての結末","どれかのエンディングを見る",function(x){return true}],
+ ["love1","はじめての恋人","ラブかひみつのエンドを見る",function(x){return x.k==="love"||x.k==="special"}],
+ ["special1","ひみつを見つけた","ひみつのエンドを見る",function(x){return x.k==="special"}],
+ ["friend1","いちばんの友だち","ともだちエンドを見る",function(x){return x.k==="friend"}],
+ ["sad1","ほろ苦い思い出","ざんねんエンドを見る",function(x){return x.k==="sad"}],
+ ["leave1","またね、のはじまり","とちゅうで帰るエンドを見る",function(x){return x.k==="leave"}],
+ ["all","全員、結ばれた","7人全員のラブ（かひみつ）エンドを見る",function(x){return allClear()}],
+ ["e10","エンディング10個","エンディングを10個見る",function(x){return countSeen()>=10}],
+ ["e20","エンディング20個","エンディングを20個見る",function(x){return countSeen()>=20}],
+ ["e35","エンディング全部","35個のエンディングをぜんぶ見る",function(x){return countSeen()>=35}],
+ ["z","まっすぐな告白","「今夜、気持ちを伝えたい」を選んで結ばれる",function(x){return (x.k==="love"||x.k==="special")&&x.F&&x.F.Z}],
+ ["r","約束は守る","ライバルより先約を選んで結ばれる",function(x){return (x.k==="love"||x.k==="special")&&x.F&&x.F.R}],
+ ["h","そっと寄り添った","ひょえボンの、ほやほや返りの夜に寄り添う",function(x){return x.c&&x.c.id==="blue"&&x.F&&x.F.H}],
+ ["rep","もういちど、同じ相手と","同じボンのラブエンドを2回見る",function(x){return x.rep}],
+ ["d4","4日間をかけぬけた","4日目まで物語を進める",null],
+ ["max","だいすき！","好感度が「だいすき」になる",null],
+ ["mem","思い出コレクター","場面回想に50場面ためる",function(x){return Object.keys(SCNS).length>=50}]
+];
+var ACHS={}; try{ACHS=JSON.parse(localStorage.getItem("bonKoiAch")||"{}")}catch(e){}
+function achGet(id,qt){ if(ACHS[id])return; ACHS[id]=1; lsSet("bonKoiAch",JSON.stringify(ACHS)); var a=ACH.filter(function(z){return z[0]===id})[0]; if(a)setTimeout(function(){toast("🏆 実績：「"+a[1]+"」")},qt||900) }
+function achCheck(x){ ACH.forEach(function(a){ if(a[3]&&!ACHS[a[0]]){ try{ if(a[3](x))achGet(a[0],1800)}catch(e){} } }) }
+function buildAch(){
+  var box=$("achList"); box.innerHTML=""; var n=0;
+  ACH.forEach(function(a){ var on=!!ACHS[a[0]]; if(on)n++; var d=document.createElement("div"); d.className="ach"+(on?" on":""); d.innerHTML="<b>"+(on?"🏆 ":"🔒 ")+(on?a[1]:"？？？")+"</b><small>"+a[2]+"</small>"; box.appendChild(d) });
+  $("achNote").textContent="解除した実績："+n+" / "+ACH.length;
+}
+$("btnAch").onclick=function(){beep(660,.06);buildAch();hideScreens();$("sAch").classList.add("show")};
+$("achBack").onclick=function(){$("sAch").classList.remove("show");$("sTitle").classList.add("show")};
+$("btnAft").onclick=function(){beep(600,.05);var b=$("aftBox");b.style.display=b.style.display==="block"?"none":"block"};
+$("btnRec").onclick=function(){beep(660,.06);buildRecall();hideScreens();$("sRecall").classList.add("show")};
+$("recBack").onclick=function(){$("sRecall").classList.remove("show");$("sTitle").classList.add("show")};
 $("btnGal").onclick=function(){beep(660,.06);buildGallery();hideScreens();$("sGallery").classList.add("show")};
 $("btnAlb").onclick=function(){beep(660,.06);buildAlbum();hideScreens();$("sAlbum").classList.add("show")};
 $("albBack").onclick=function(){$("sAlbum").classList.remove("show");$("sTitle").classList.add("show")};
@@ -2000,11 +2646,11 @@ var TL=["物語の幕開けである！ 退屈な結末など、我輩が許す�
 var INTRO={
   red:{one:"アタシ",like:"辛いもの・勝負・お赤飯",dis:"待たされること・ほめられること",say:"「アタシが先に来てたんだから、あんたが遅いの！」"},
   yellow:{one:"わたし",like:"ポテト・歌とダンス",dis:"しずかすぎる場所",say:"「友だちになろっ！ ……もうなってるよね？」"},
-  blue:{one:"ボン",like:"おにぎり・ぬいぐるみ",dis:"大きな音・暗い夜・ぜんぶ",say:"「あわわ……そばに、いてくれる？」"},
+  blue:{one:"ボン",like:"おにぎり・ぬいぐるみ",dis:"大きな音・暗い夜・ぜんぶ",say:"「ひょえ……そばに、いてくれる？」"},
   green:{one:"うち",like:"なんでも・畑づくり",dis:"おなかがすいたまま待つこと",say:"「もぐもぐ……一口、たべる？」"},
   purple:{one:"僕",like:"ホットミルク・ふかふかの寝具",dis:"起こされること",say:"「……zzz。……あ、きみ、いたんだ。」"},
   pink:{one:"私",like:"オムライス・詩を書くこと",dis:"じっと見られること",say:"「あ、あの……見ないで、ください……」"},
-  rainbow:{one:"我輩",like:"ペロペロキャンディ・雨あがりの虹",dis:"雨がふり続くこと",say:"「物語の幕開けである！ 退屈な結末など、我輩が許すと思うか？」"}
+  rainbow:{one:"我輩",like:"柿・雨あがりの虹",dis:"雨がふり続くこと",say:"「物語の幕開けである！ 退屈な結末など、我輩が許すと思うか？」"}
 };
 function showIntro(id){
   var c=null;for(var i=0;i<CHARS.length;i++)if(CHARS[i].id===id)c=CHARS[i];
@@ -2076,7 +2722,7 @@ var OMAKE=[
  {t:"🍡 おやつ会議",l:[
   ["もぐボン","あわわ〜！ おやつの時間だよ！ うちが全部食べてもいい？"],
   ["おこボン","ダメに決まってるでしょ！ アタシの分は？"],
-  ["ひょえボン","あわわ……ボン、ちいさいから、ひとくちでいい。"],
+  ["ひょえボン","ひょえ……ボン、ちいさいから、ひとくちでいい。"],
   ["もぐボン","ひょえ、えんりょしないで！ 好きなだけ食べて！"],
   ["にこボン","おこちゃん、はんぶんこしよ！ わたし、いいこと思いついたの！"],
   ["ねむボン","……僕のぶんは、あとでいい。ねむい。"],
@@ -2086,7 +2732,7 @@ var OMAKE=[
  {t:"😳 ひょえボンのこわいもの",l:[
   ["ひょえボン","ボン！？ いまの、なに！？"],
   ["もぐボン","ひょえ、だいじょうぶ。ただの風船だよ。あわわ〜"],
-  ["ひょえボン","あわわ……こわかった。"],
+  ["ひょえボン","ひょえ……こわかった。"],
   ["おこボン","ほら、アタシが前を歩いてあげるから！ ついてきなさい！"],
   ["ひょえボン","……ありがとう。ボン、がんばる。"],
   ["にこボン","おこちゃん、やさしいね！ わたしも一緒に行く！"],
