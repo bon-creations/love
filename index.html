@@ -484,7 +484,7 @@ function fbStop(){try{if(fbAu)fbAu.pause()}catch(e){}}
 document.addEventListener("pointerdown",function(){if(bgmOn&&fbName&&fbAu&&fbAu.paused&&bgmTrack===null&&!(typeof tokAu!=="undefined"&&tokAu&&!tokAu.paused))fbPlay(fbName)});
 function bgmSet(k){
   wantBgm=k;
-  if(bgmOn&&k!=="confess"){var th=THEME[CUR?CUR.id:"rainbow"];if(th){bgmStopSynth();fbPlay(th);return}}
+  if(bgmOn&&k!=="confess"){var th=CUR?THEME[CUR.id]:"nichijo";if(th){bgmStopSynth();fbPlay(th);return}}
   fbStop();
   if(!TRACKS[k])k="neutral";
   if(!bgmOn||!ensureAc())return;
@@ -667,7 +667,7 @@ function showChoices(n){
       toast(o.pts>=2?"♡♡ UP!!":(o.pts===1?"♡ UP!":(o.pts<0?"💢 DOWN…":"…")));
       var add=[{t:"say",who:"p",text:"「"+o.label.replace(/「/g,"『").replace(/」/g,"』")+"」"}].concat(o.res);
       var more=queue.some(function(x){return x.t==="choice"});
-      if(CUR.leaveNodes&&strikes>=CUR.leaveAt&&more){queue=add.concat(CUR.leaveNodes,[{t:"end",key:"leave"}])}
+      if(CUR.leaveNodes&&strikes>=CUR.leaveAt*2&&pts<CUR.friend&&more){queue=add.concat(CUR.leaveNodes,[{t:"end",key:"leave"}])}
       else queue=add.concat(queue);
       step();
     };
@@ -1580,7 +1580,7 @@ ENDS.red.leave={title:"🚪 ぷいっと帰宅エンド 🚪",text:"「もう知
 ENDS.red.special={title:"🍙 朝六時のおにぎりエンド 🍙",text:"次の日の朝六時。町の真ん中に、おこボンが立っていた。\n手には、二人分のおにぎり。\n「……べ、べつに、あんたのために作ったんじゃないんだからね。作りすぎたのよ。毎日」\n「勝ち負けなんて、もう、どうでもいいの。……ただ、朝は、あんたと食べたいだけ」\n\n真っ赤な耳で、おこボンは、そっぽを向いた。\n\n――ボーン！！ 町中に、朝のおにぎりの香りが広がった。"};
 ENDS.yellow.leave={title:"🌥 くもりぞらエンド 🌥",text:"にこボンは、いつもの笑顔を、そっとしまった。\n「ううん、だいじょうぶ。……ちょっとだけ、ひとりになるね」\nポテトの香りも、鼻歌も、今日は遠くへ行ってしまった。\n\n(笑顔の人にも、泣きたい日はある。次は、もっとそばにいてあげよう)"};
 ENDS.yellow.special={title:"🎆 ポテトパーティエンド 🎆",text:"にこボンが、広場の真ん中で、大きな声で叫んだ。\n「みんなー！ ポテトパーティ、はじめるよーっ！」\nおこボンも、ひょえボンも、もぐボンも、ねむボンも、てれボンも、にじボンも集まってきた。\n「{p}ちゃんのおかげで、みんなが笑ってるよ！ 今日、わたし、世界でいちばん幸せ！」\n\n――ボーン！！ 町中が、ポテトと笑い声でいっぱいになった。"};
-ENDS.blue.leave={title:"🛏 ひきこもりエンド 🛏",text:"ひょえボンは、毛布にくるまって、ぴくりとも動かなくなってしまった。\n「もう、こわい……こわいよ……」\n毛布の中から、小さく「ボン」と声がした。\nドアの前に置かれたおにぎりも、今日は受け取ってもらえなかった。\n\n(ゆっくり、ゆっくり。次は、そっと近づいてあげよう)"};
+ENDS.blue.leave={title:"🍼 ほやほや返りエンド 🍼",text:"さびしさと不安が、いっぺんに押し寄せた日。\nひょえボンは、毛布にくるまって、{p}のそでをぎゅっとにぎった。\n「……ボン。……ボン……」\nもう、ほかの言葉は出てこなかった。ぽろぽろ涙をこぼしながら、ただ、そばにいてほしいと目で伝えている。\nそれを見つけたボンたちが、ひとり、またひとりと集まってきて、だっこして、ゆらゆらと揺らしてくれた。\n\n(ほやほや返りは、さびしいときの、あまえんぼの合図。ゆっくり、そっと近づいてあげよう)"};
 ENDS.blue.special={title:"🌅 あさやけエンド 🌅",text:"夜明けの空が、ゆっくりとオレンジ色に染まっていく。\n「ボンね、きょう、はじめて、朝がこわくなかった」\nひょえボンは、{p}の手をぎゅっと握って、まっすぐに前を見た。\n「雷も、お化けも、まだこわいけど……{p}がいる朝は、すごくきれいなんだ」\n「……ボンが、ふにゃってなっちゃった夜も、ずっとそばにいてくれたもんね。ありがとう」\n\n――ボーン！！ 青い髪が、朝日にきらきらと輝いた。"};
 ENDS.green.leave={title:"🍽 ほんじつ閉店エンド 🍽",text:"もぐボンの台所のドアに、貼り紙がされていた。\n『本日、閉店。味わってくれる人が、来るまで』\n鍋の湯気も消えて、畑の風だけが、さびしく吹いている。\n\n(次は、ひと口ひと口、ちゃんと味わってあげよう)"};
 ENDS.green.special={title:"🍱 ふたりのお弁当エンド 🍱",text:"朝。もぐボンが、ふたつのお弁当箱を抱えて走ってきた。\n「{p}しゃん〜、聞いて〜！ お弁当、作ったんだよ〜！ ふたつ〜！ おそろいなんだよ〜！」\nふたをあけると、ふたつの中身は、そっくり同じ。\n「毎日、これ作るからね〜。……だから、毎日、いっしょに食べてね〜？」\n\n――ボーン！！ お弁当の卵焼きが、朝日にきらりと光った。"};
