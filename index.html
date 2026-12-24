@@ -716,7 +716,7 @@ function ending(key){
   if(k==="love"||k==="special"){for(var bi=0;bi<26;bi++){var bh=document.createElement("span");bh.className="bu";bh.textContent=["♥","♡","✿","✦"][bi%4];bh.style.left=(Math.random()*100)+"%";bh.style.fontSize=(16+Math.random()*26)+"px";bh.style.color=["#ff6b9a","#ffb3cf","#ff9ec0","#ffd166"][bi%4];bh.style.animationDelay=(Math.random()*1.6)+"s";$("sEnd").appendChild(bh);(function(x){setTimeout(function(){x.remove()},5200)})(bh)}}
   $("btnRetry").style.display=LASTCH?"":"none"; setAuto(false); LASTEND={id:c.id,key:k,title:e.title,text:sub(e.text),P:P,pts:pts,day:day};
   saveSeen(c.id+"_"+k); showCount(); buildCards(); tokBadge();
-  EDSONG=(c.id==="blue"&&(k==="love"||k==="special"))?"hyoe_ed":null;
+  EDSONG=(k==="love"||k==="special")?({red:"oko_ed",yellow:"niko_ed",blue:"hyoe_ed",green:"mogu_ed",purple:"nemu_ed",pink:"tere_ed",rainbow:"niji_ed"}[c.id]||null):null;
   bgmStop(); sfx(k); setTimeout(function(){if(!$("sEnd").classList.contains("show"))return;bgmSet("neutral")},3200);
   $("win").classList.remove("show"); $("sprite").classList.remove("show");
   var af=AFT[c.id+"_"+k], al=AFTL[c.id+"_"+k]; AFTK=al?c.id+"_"+k:null; $("btnAft").textContent=al?"📖 その後のふたり ～"+AFTT[c.id]+"～":"📖 その後のふたり"; $("btnAft").style.display=(af||al)?"":"none"; $("aftBox").style.display="none"; $("aftBox").innerHTML=af?sub(af).replace(/\n/g,"<br>"):"";
