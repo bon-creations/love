@@ -482,9 +482,10 @@ function fbPlay(n){
 }
 function fbStop(){try{if(fbAu)fbAu.pause()}catch(e){}}
 document.addEventListener("pointerdown",function(){if(bgmOn&&fbName&&fbAu&&fbAu.paused&&bgmTrack===null&&!(typeof tokAu!=="undefined"&&tokAu&&!tokAu.paused))fbPlay(fbName)});
+var EDSONG=null;
 function bgmSet(k){
   wantBgm=k;
-  if(bgmOn&&k!=="confess"){var th=CUR?THEME[CUR.id]:"nichijo";if(th){bgmStopSynth();fbPlay(th);return}}
+  if(bgmOn&&k!=="confess"){var th=EDSONG||(CUR?THEME[CUR.id]:"nichijo");if(th){bgmStopSynth();fbPlay(th);return}}
   fbStop();
   if(!TRACKS[k])k="neutral";
   if(!bgmOn||!ensureAc())return;
@@ -715,6 +716,7 @@ function ending(key){
   if(k==="love"||k==="special"){for(var bi=0;bi<26;bi++){var bh=document.createElement("span");bh.className="bu";bh.textContent=["♥","♡","✿","✦"][bi%4];bh.style.left=(Math.random()*100)+"%";bh.style.fontSize=(16+Math.random()*26)+"px";bh.style.color=["#ff6b9a","#ffb3cf","#ff9ec0","#ffd166"][bi%4];bh.style.animationDelay=(Math.random()*1.6)+"s";$("sEnd").appendChild(bh);(function(x){setTimeout(function(){x.remove()},5200)})(bh)}}
   $("btnRetry").style.display=LASTCH?"":"none"; setAuto(false); LASTEND={id:c.id,key:k,title:e.title,text:sub(e.text),P:P,pts:pts,day:day};
   saveSeen(c.id+"_"+k); showCount(); buildCards(); tokBadge();
+  EDSONG=(c.id==="blue"&&(k==="love"||k==="special"))?"hyoe_ed":null;
   bgmStop(); sfx(k); setTimeout(function(){if(!$("sEnd").classList.contains("show"))return;bgmSet("neutral")},3200);
   $("win").classList.remove("show"); $("sprite").classList.remove("show");
   var af=AFT[c.id+"_"+k], al=AFTL[c.id+"_"+k]; AFTK=al?c.id+"_"+k:null; $("btnAft").textContent=al?"📖 その後のふたり ～"+AFTT[c.id]+"～":"📖 その後のふたり"; $("btnAft").style.display=(af||al)?"":"none"; $("aftBox").style.display="none"; $("aftBox").innerHTML=af?sub(af).replace(/\n/g,"<br>"):"";
@@ -3156,7 +3158,7 @@ function setGender(g){
 (function(){var bs=document.querySelectorAll(".gbtn");
   for(var i=0;i<bs.length;i++)bs[i].onclick=function(){setGender(this.getAttribute("data-g"));beep(700,.06)};})();
 
-function start(){
+function start(){EDSONG=null;
   lastStg=-1; pts=0; day=1; var rep=(seen[CUR.id+"_love"]||seen[CUR.id+"_special"])?2:0; pts=rep; hearts(); if(rep)setTimeout(function(){toast("2周目ボーナス ♡+2")},400);
   $("sEnd").classList.remove("show");
   setPose(0);
@@ -3257,7 +3259,7 @@ function doLoad(n){
   lastStg=-1; hearts(); $("win").classList.remove("show"); $("choices").classList.remove("show"); $("choices").innerHTML="";
   queue=[s.node].concat(s.queue||[]); busy=false; beep(660,.08); step();
 }
-function toTitle(){
+function toTitle(){EDSONG=null;
   setSkip(false); setAuto(false);
   if(typing){clearInterval(typing);typing=null}
   queue=[]; busy=false; curNode=null;
