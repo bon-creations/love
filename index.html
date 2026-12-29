@@ -54,6 +54,7 @@ html,body{margin:0;height:100%;background:#1c1a2e;font-family:"Zen Maru Gothic",
 #hearts{background:rgba(255,255,255,.85);border-radius:999px;padding:calc(4px*var(--u)) calc(12px*var(--u));font-size:calc(14px*var(--u));font-weight:700;pointer-events:auto}
 
 #sMenu{z-index:30;background:rgba(40,32,70,.82)}
+#sMenu{overflow-y:auto;justify-content:flex-start}#sMenu>:first-child{margin-top:auto}#sMenu>:last-child{margin-bottom:auto}#mQs,#mQl{font-size:13px;padding:8px 12px;white-space:nowrap}
 #sMenu h2{margin:0;font-size:calc(22px*var(--u))}
 #slots{display:flex;flex-direction:column;gap:calc(8px*var(--u));width:min(340px,100%)}
 .slot{font:inherit;font-weight:700;font-size:calc(14px*var(--u));line-height:1.4;text-align:left;padding:calc(10px*var(--u)) calc(14px*var(--u));border-radius:14px;border:3px solid #3b2f2f;background:#fff;color:#3b2f2f;cursor:pointer;min-height:48px}
@@ -295,6 +296,8 @@ html,body{margin:0;height:100%;background:#1c1a2e;font-family:"Zen Maru Gothic",
       <button class="btn sub" id="mHint">選択肢のヒント:なし</button>
       <button class="btn sub" id="mFs">もじの大きさ:ふつう</button>
       <button class="btn sub" id="mIcon">🏠 ホーム画面アイコン</button>
+      <div style="display:flex;gap:8px"><button class="btn sub" id="mQs">⚡ クイックセーブ</button><button class="btn sub" id="mQl">⚡ クイックロード</button></div>
+      <button class="btn sub" id="mChap">📖 章ジャンプ</button>
       <button class="btn" id="mSave">セーブする</button>
       <button class="btn" id="mLoad">ロードする</button>
       <button class="btn sub" id="mTitle">タイトルへ</button>
@@ -302,6 +305,7 @@ html,body{margin:0;height:100%;background:#1c1a2e;font-family:"Zen Maru Gothic",
     </div>
     <div id="slots" style="display:none"></div>
     <p id="menuMsg" role="status"></p>
+    <p id="keyHelp" style="margin:4px 0 0;font-size:11px;line-height:1.6;opacity:.75;text-align:center">キーボード：Space/Enter/→ すすむ ・ 1〜9 選択肢 ・ ↑↓ 選択肢を移動 ・ Ctrl長押し スキップ<br>S スキップ ・ A オート ・ L ログ ・ T 文字速度 ・ Q クイックセーブ ・ E クイックロード ・ Esc メニュー</p>
     <button class="btn sub" id="mBack" style="display:none">もどる</button>
   </div>
   <div class="screen" id="sLog">
@@ -640,7 +644,7 @@ function showDay(n){
   scnFlush(); SCN=null; busy=true; day=n.n; if(n.n>=7)achGet("d4",2600); hearts(); $("win").classList.remove("show"); $("choices").classList.remove("show");
   var el=$("dayCard"); $("dcS").textContent=CUR?CUR.name+"との":""; $("dcN").textContent="第"+n.n+"章"; $("dcT").textContent=n.title||"";
   el.classList.add("show"); void el.offsetWidth; el.classList.add("on"); beep(880,.08);
-  try{LASTCH=JSON.stringify(makeSave());lsSet(SKEY+"A",LASTCH);refreshCont()}catch(e){}
+  try{LASTCH=JSON.stringify(makeSave());lsSet(SKEY+"A",LASTCH);refreshCont();chSnap(n.n,LASTCH)}catch(e){}
   var done=false,quick=skipOn;
   function fin(){ if(done)return; done=true; el.classList.remove("on"); setTimeout(function(){el.classList.remove("show");busy=false;step()},450); el.onclick=null }
   el.onclick=fin; setTimeout(fin,quick?500:2400);
@@ -3202,14 +3206,14 @@ function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 function hideScreens(){var a=document.querySelectorAll(".screen");for(var i=0;i<a.length;i++)a[i].classList.remove("show")}
 function inPlay(){return !!CUR&&!!curNode&&!$("sEnd").classList.contains("show")&&!$("sTitle").classList.contains("show")&&!$("sSelect").classList.contains("show")&&!$("sName").classList.contains("show")}
-function hasAnySave(){if(lsGet(SKEY+"A"))return true;for(var i=1;i<=SLOTS;i++)if(lsGet(SKEY+i))return true;return false}
+function hasAnySave(){if(lsGet(SKEY+"A")||lsGet(SKEY+"Q"))return true;for(var i=1;i<=SLOTS;i++)if(lsGet(SKEY+i))return true;return false}
 function refreshCont(){$("btnCont").style.display=hasAnySave()?"":"none"}
 function slotInfo(n){
   var raw=lsGet(SKEY+n); if(!raw)return null;
   try{var s=JSON.parse(raw);var c=null;for(var i=0;i<CHARS.length;i++)if(CHARS[i].id===s.id)c=CHARS[i];
     var d=new Date(s.t||0);
     var ds=(d.getMonth()+1)+"/"+d.getDate()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
-    return {s:s,label:(n==="A"?"【オート】":"")+(c?c.name:"?")+" / "+s.P+" / ♡"+s.pts+" / "+ds}}catch(e){return null}
+    return {s:s,label:(n==="A"?"【オート】":(n==="Q"?"【クイック】":""))+(c?c.name:"?")+" / "+s.P+" / ♡"+s.pts+" / "+ds}}catch(e){return null}
 }
 function showMenu(mode){
   menuMode=mode||"";
@@ -3218,17 +3222,18 @@ function showMenu(mode){
   if(!mode){
     $("menuTitle").textContent="メニュー";
     $("menuMain").style.display="flex"; $("slots").style.display="none"; $("mBack").style.display="none";
-    $("mSave").style.display=onTitle?"none":""; $("mTitle").style.display=onTitle?"none":"";
+    $("mSave").style.display=onTitle?"none":""; $("mQs").parentNode.style.display=onTitle?"none":"flex"; $("mQl").style.display=lsGet(SKEY+"Q")?"":"none"; $("mChap").style.display=(!onTitle&&chList().length)?"":"none"; $("mTitle").style.display=onTitle?"none":"";
     $("mLoad").style.display=""; $("mClose").textContent="もどる";
   } else {
-    $("menuTitle").textContent=mode==="save"?"どこにセーブする？":"どれをロードする？";
+    $("menuTitle").textContent=mode==="save"?"どこにセーブする？":(mode==="chap"?"どの章にもどる？（いまの進行は消えるよ）":"どれをロードする？");
     $("menuMain").style.display="none"; $("slots").style.display="flex"; $("mBack").style.display="";
     buildSlots();
   }
 }
 function buildSlots(){
   var box=$("slots"); box.innerHTML="";
-  var ns=[]; if(menuMode==="load")ns.push("A"); for(var q=1;q<=SLOTS;q++)ns.push(q);
+  if(menuMode==="chap"){ chList().forEach(function(c){ var b=document.createElement("button"); b.className="slot"; b.type="button"; b.textContent="第"+c.n+"章　"+c.title; b.onclick=function(){doLoad(c.raw)}; box.appendChild(b) }); return }
+  var ns=[]; if(menuMode==="load"){ns.push("A");ns.push("Q")} for(var q=1;q<=SLOTS;q++)ns.push(q);
   ns.forEach(function(n){
     var info=slotInfo(n), b=document.createElement("button"); b.className="slot"; b.type="button";
     b.textContent="スロット"+n+"　"+(info?info.label:"(からっぽ)");
@@ -3248,7 +3253,7 @@ function doSave(n){
   if(ok){beep(880,.1);buildSlots();refreshCont()}
 }
 function doLoad(n){
-  var raw=lsGet(SKEY+n), s=null; try{s=JSON.parse(raw)}catch(e){}
+  var raw=(typeof n==="string"&&n.charAt(0)==="{")?n:lsGet(SKEY+n), s=null; try{s=JSON.parse(raw)}catch(e){}
   var c=null; if(s)for(var i=0;i<CHARS.length;i++)if(CHARS[i].id===s.id)c=CHARS[i];
   if(!c||!s.node){$("menuMsg").textContent="ロードできなかった…";return}
   if(typing){clearInterval(typing);typing=null}
@@ -3260,6 +3265,12 @@ function doLoad(n){
   lastStg=-1; hearts(); $("win").classList.remove("show"); $("choices").classList.remove("show"); $("choices").innerHTML="";
   queue=[s.node].concat(s.queue||[]); busy=false; beep(660,.08); step();
 }
+var CHKEY="bonKoiCh";
+function chAll(){try{return JSON.parse(lsGet(CHKEY)||"{}")}catch(e){return {}}}
+function chSnap(n,raw){ if(!CUR)return; var all0=chAll(), o=all0[CUR.id]||{}, all={}; Object.keys(o).forEach(function(k){if(+k>=n)delete o[k]}); o[n]=raw; all[CUR.id]=o; if(!lsSet(CHKEY,JSON.stringify(all))){ delete o[Object.keys(o)[0]]; all[CUR.id]=o; lsSet(CHKEY,JSON.stringify(all)) } }
+function chList(){ if(!CUR)return []; var o=chAll()[CUR.id]||{}; return Object.keys(o).map(Number).sort(function(a,b){return a-b}).map(function(k){var ti="";try{ti=JSON.parse(o[k]).node.title||""}catch(e){} return {n:k,title:ti,raw:o[k]}}) }
+function quickSave(){ if(!inPlay()||document.querySelector(".screen.show"))return; try{ if(lsSet(SKEY+"Q",JSON.stringify(makeSave()))){beep(880,.1);toast("⚡ クイックセーブ！");refreshCont()} else toast("セーブできなかった…") }catch(e){} }
+function quickLoad(){ var raw=lsGet(SKEY+"Q"); if(!raw){toast("クイックセーブがないよ");return} if(document.querySelector(".screen.show")&&!$("sMenu").classList.contains("show"))return; doLoad("Q"); toast("⚡ クイックロード！") }
 function toTitle(){EDSONG=null;
   setSkip(false); setAuto(false);
   if(typing){clearInterval(typing);typing=null}
@@ -3531,6 +3542,45 @@ $("mSave").onclick=function(){showMenu("save")};
 $("mLoad").onclick=function(){showMenu("load")};
 $("mBack").onclick=function(){if(inPlay())showMenu("");else $("sMenu").classList.remove("show")};
 $("mClose").onclick=function(){$("sMenu").classList.remove("show")};
+$("mQs").onclick=function(){ if(!inPlay())return; try{ if(lsSet(SKEY+"Q",JSON.stringify(makeSave()))){beep(880,.1);$("menuMsg").textContent="クイックセーブしたよ！";refreshCont();$("mQl").style.display=""} else $("menuMsg").textContent="このブラウザではセーブできないみたい…" }catch(e){} };
+$("mQl").onclick=function(){ doLoad("Q") };
+$("mChap").onclick=function(){ showMenu("chap") };
+$("mSpeed").addEventListener("click",function(){});
+document.addEventListener("keydown",function(e){
+  var tg=e.target, tn=tg&&tg.tagName; if(tn==="INPUT"||tn==="TEXTAREA"||tn==="SELECT")return;
+  if(e.altKey||e.metaKey)return;
+  var k=e.key;
+  if(k==="Control"){ if(inPlay()&&!document.querySelector(".screen.show")&&!e.repeat)setSkip(true); return }
+  if(e.ctrlKey)return;
+  var scr=document.querySelector(".screen.show");
+  if(k==="Escape"){
+    if($("sLog").classList.contains("show")){$("logClose").click();e.preventDefault();return}
+    if($("sMenu").classList.contains("show")){ if($("mBack").style.display!=="none")$("mBack").click(); else $("mClose").click(); e.preventDefault();return }
+    if(inPlay()&&!scr){ $("btnMenu").click(); e.preventDefault() }
+    return;
+  }
+  if(k==="l"||k==="L"){ if($("sLog").classList.contains("show")){$("logClose").click()} else if(inPlay()&&!scr){$("btnLog").click()} e.preventDefault(); return }
+  if(k==="q"||k==="Q"){ quickSave(); return }
+  if(k==="e"||k==="E"){ if(!scr||$("sMenu").classList.contains("show")){ quickLoad() } return }
+  if(!inPlay()||scr)return;
+  var ch=$("choices"), chOn=ch.classList.contains("show");
+  if(k==="s"||k==="S"){ setSkip(!skipOn); return }
+  if(k==="a"||k==="A"){ setAuto(!autoOn); toast(autoOn?"オート ON":"オート OFF"); return }
+  if(k==="t"||k==="T"){ setSpeed((SPD+1)%4); toast("せりふの速さ："+SPN[SPD]); return }
+  if(chOn){
+    var bs=ch.querySelectorAll("button");
+    if(/^[1-9]$/.test(k)){ var b=bs[+k-1]; if(b){b.click();e.preventDefault()} return }
+    if(k==="ArrowDown"||k==="ArrowUp"){ var ix=Array.prototype.indexOf.call(bs,document.activeElement); ix=k==="ArrowDown"?(ix+1)%bs.length:(ix<=0?bs.length-1:ix-1); bs[ix].focus(); e.preventDefault(); return }
+    return;
+  }
+  if(k===" "||k==="Enter"||k==="ArrowRight"||k==="z"||k==="Z"){
+    e.preventDefault(); if(tn==="BUTTON")tg.blur();
+    var dc=$("dayCard"); if(dc.classList.contains("show")){dc.click();return}
+    if(skipOn){setSkip(false);return}
+    step();
+  }
+});
+document.addEventListener("keyup",function(e){ if(e.key==="Control"&&skipOn)setSkip(false) });
 $("mTitle").onclick=function(){
   if(!titleArm){titleArm=true;this.textContent="セーブしてないと消えるよ。もう一度タップ";return}
   $("sMenu").classList.remove("show"); toTitle();
